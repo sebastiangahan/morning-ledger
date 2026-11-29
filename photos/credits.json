@@ -136,5 +136,23 @@
       "File:Aidan Gomez at \"ALL IN\" 2025 04.jpg",
       "File:Aidan Gomez at \"ALL IN\" 2025 05.jpg"
     ]
+  },
+  "danielle-smith": {
+    "name": "Danielle Smith",
+    "wikidata": "Q5219439",
+    "description": "Premier of Alberta since 2022",
+    "photo_year": 2025,
+    "author": "ThomasjaMargit",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Danielle_Smith_meets_Donald_Trump.jpg",
+    "picker": 6,
+    "alternatives": [
+      "File:Pete Hoekstra with Danielle Smith June 2025.jpg",
+      "File:Pete Hoekstra and Danielle Smith at Calgary Stampede 2026.jpg",
+      "File:Jim Prentice and Danielle Smith.jpg",
+      "File:Jim Prentice and Danielle Smith (15859943000).jpg",
+      "File:Jim Prentice and Danielle Smith - 15424947024.jpg"
+    ]
   }
 }
