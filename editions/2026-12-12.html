@@ -1,0 +1,418 @@
+<title>The Morning Ledger</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- EDITORIAL RULES FOR EVERY EDITION
+     Reader: an educated person who does not follow politics. Say who each person is and which party they lead the
+     first time they appear, explain every institution or acronym in a clause, and give each story a "The background" paragraph.
+     Fact-first and non-partisan. Only attribute framing actually found in that outlet. Flag anything unverified.
+     Look: white page, black type, with small accents only: muted red (--red) for section rules and key figures, dark slate (--slate)
+     for labels, soft highlight (.mark) on key numbers. Numbers sit in black circles or ruled boxes. Justified newspaper columns.
+     SECTIONS: after World, add "Technology" (2 full stories in the usual format plus "Tech in 30 seconds" with 3 briefs; if covering
+     Anthropic, add the disclosure line that this newsletter is made with help from Claude) and "Pop culture" with sub-heads Sports
+     (one story, Toronto teams first, with a .score box if useful), Music (3 briefs) and Celebrity (3 briefs); then "In brief". Same
+     status labels and sourcing rules. Copy the markup and CSS of the most recent edition.
+     TECH AND POP CULTURE ARE REQUIRED EVERY DAY, never skipped. On top of the task's research cap, add these 3 calls to round 1:
+     WebSearch "technology AI news today Canada", WebSearch "Toronto Maple Leafs Raptors Blue Jays news today", and
+     WebSearch "music celebrity entertainment news today". Write Technology and Pop culture only from those results (keep briefs
+     short if facts are thin, and flag anything single-sourced).
+     PHOTOS (before publishing): git clone https://github.com/sebastiangahan/morning-ledger. Follow photos/STYLE.md exactly. Reuse
+     photos already in photos/credits.json. For new names (main person or place per story), append "Full Name | hint" to
+     photos/wanted.txt (hint must appear in the Wikidata description), commit and push, then poll git pull for up to 5 minutes
+     until photos/candidates/<slug>/ appears. Look at the candidate images, write the best as the third field
+     ("Name | hint | File:....jpg"), push, and wait for photos/<slug>.jpg to update. Embed each chosen photo as a data: URI JPEG
+     about 560px wide (quality ~72) in <figure class="pic"> as the first child of the story's .copy, with a one-line caption and
+     <span class="cr">Photo: author / licence</span> linking the Commons source. Two people: .pic.pair. Briefs: img.mug. No photo
+     if nothing meets the standard. Never use non-free or agency photos.
+     VLOG KIT (do this after publishing every edition): he records a 60 to 90 second Instagram news vlog from the edition.
+     Using only facts in today's edition, write /mnt/project-files/briefing/vlog/YYYY-MM-DD/kit.md, following the layout of the
+     most recent earlier kit.md in /mnt/project-files/briefing/vlog/ (read it once): a script of about 180 to 200 spoken words in
+     casual first person, a 5-second hook, the 3 stories most relevant to a young Toronto viewer (what happened, why you should
+     care, one neutral line on how each side sees it), and the close "Full breakdown, with how the left and right are covering it,
+     is in my daily briefing. Link in bio." On-screen cues in [brackets] with timestamps; then Wikimedia Commons search links
+     (https://commons.wikimedia.org/w/index.php?search=Name+Here) for each person or place named, a ready-to-paste caption with
+     5 to 6 hashtags, and a line telling him to double-check numbers. Also write subtitles.srt in the same folder.
+     Never put the script, caption or vlog kit in the email (subscribers may get it). Put the spoken script (no cues) and the
+     caption in the run's final message in Claude instead.
+     EMAIL: HTML, copying the layout of the latest /mnt/project-files/briefing/email/YYYY-MM-DD.html exactly (logo header, date
+     bar, italic 2-sentence intro, 7 to 8 stories each with a red section kicker, bold headline and a 3-sentence paragraph of
+     plain facts from the edition, black "Read the full edition" button, a red "Visit the website and archive" link to the README.md site address under it, footer). No numbered lists. Save today's copy there.
+     This EMAIL rule overrides the task's "plain body: the five scan lines" instruction. Send it with send_message htmlBody,
+     a one-line plain body with the link, and the logo as the first attachment: content = the exact text of
+     /mnt/project-files/briefing/logo/email-logo.b64, filename "ledger-logo.png", inline true, mimeType "image/png" (src="cid:att0").
+     FINAL MESSAGE: after the task's three lines, add "TODAY'S VLOG SCRIPT", the spoken script (no cues) and the caption.
+     BUILD NOTE: when copying the head, start at the "<title>" line and drop any lines above it.
+     PUBLIC SITE (after publishing): git clone --depth 1 https://github.com/sebastiangahan/morning-ledger, copy the new edition
+     file in as editions/YYYY-MM-DD.html, run python3 build.py once to check it builds, commit only editions/ with the message
+     "Edition YYYY-MM-DD", and git push origin main (retry up to 4 times on network errors). Cloudflare then publishes it at https://morning-ledger.sebastiangahan.workers.dev/.
+     If the push fails, say so in the final message. The email footer's "Website and archive" link uses the site address in README.md. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: a broadsheet in black and white with small accents: a muted red for section rules and key figures, dark slate for labels, and colour news photos sized like a printed paper. Masthead, a boxed figures strip, a front page with the lead story beside a
+   rail (scan + watch list), then section pages whose stories run in justified columns with column rules. Single light look by choice. */
+:root{
+  --paper:#ffffff; --ink:#000000; --ink-2:#444444; --hair:#bdbdbd; --tint:#f3f3f3; --red:#a8141f; --slate:#2e3236; --hl:#ebe5e3;
+  --f-mast:"Bodoni Moda","Playfair Display","Times New Roman",serif;
+  --f-head:"Playfair Display",Georgia,"Times New Roman",serif;
+  --f-body:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-util:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  color-scheme:light;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17.5px;line-height:1.46}
+.page{max-width:1140px;margin:0 auto;padding-block:18px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit;text-decoration-color:var(--hair);text-underline-offset:2px}
+a:hover{text-decoration-color:var(--ink)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+.util{font-family:var(--f-util);text-transform:uppercase;letter-spacing:.09em;font-size:12px;font-weight:600}
+
+/* masthead */
+.ears{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink-2)}
+.mast{text-align:center;font-family:var(--f-mast);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;
+  font-size:clamp(34px,8.4vw,88px);line-height:1;padding:10px 0 12px}
+.dateline{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0}
+
+/* figures strip */
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:14px 0;border-bottom:1px solid var(--ink)}
+.num{border:2px solid var(--ink);padding:8px 10px;min-width:0}
+.num b{display:block;font-family:var(--f-head);font-weight:800;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.1}
+.num small{display:block;font-family:var(--f-util);font-size:13px;line-height:1.25;margin-top:3px;color:var(--ink-2)}
+
+/* section header */
+.sect{display:flex;align-items:center;gap:12px;margin-top:30px;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0}
+.sect h2{font-family:var(--f-util);text-transform:uppercase;letter-spacing:.16em;font-size:15px;font-weight:700}
+.sect span{color:var(--ink-2);font-size:14px;font-style:italic}
+
+/* front page */
+.front{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;padding-top:18px}
+.front>*{min-width:0}
+.rail{border-left:1px solid var(--ink);padding-left:22px;display:grid;gap:22px;align-content:start}
+.rail h2{font-family:var(--f-head);font-weight:800;font-size:23px;line-height:1.1;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+.scan{list-style:none;padding:0;counter-reset:s;display:grid;gap:12px;font-size:16px;line-height:1.38}
+.scan li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px}
+.scan li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);
+  font-family:var(--f-util);font-weight:700;font-size:15px;display:grid;place-items:center;margin-top:1px}
+.watch{display:grid;gap:9px;font-size:15.5px;line-height:1.35}
+.watch div{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:start}
+.watch b{font-family:var(--f-util);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1.5px solid var(--ink);padding:2px 4px;text-align:center}
+
+/* story */
+.story{padding:18px 0 20px;border-bottom:1px solid var(--ink)}
+.front .story{padding-top:0;border-bottom:0}
+.kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.status{font-family:var(--f-util);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;border:1.5px solid var(--ink);padding:1px 6px;white-space:nowrap}
+.status.ok{background:var(--ink);color:var(--paper)}
+.status.disp{border-style:dashed}
+.story h3{font-family:var(--f-head);font-weight:800;font-size:clamp(24px,3.1vw,33px);line-height:1.1;text-wrap:balance;max-width:26em}
+.lead h3{font-size:clamp(30px,4.6vw,48px)}
+.deck{font-style:italic;color:var(--ink-2);font-size:19px;line-height:1.35;margin-top:8px;max-width:60ch}
+.copy{margin-top:14px;column-width:255px;column-gap:26px;column-rule:1px solid var(--hair);text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.lead .copy{column-width:300px}
+.copy p{margin:0 0 .75em}
+.lab{font-family:var(--f-util);text-transform:uppercase;letter-spacing:.07em;font-size:12.5px;font-weight:700;margin-right:6px}
+.lab::after{content:" ▪"}
+.copy h4{font-family:var(--f-util);text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;font-weight:700;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:3px 0;margin:.4em 0 .6em;text-align:left;break-after:avoid}
+.copy p.fr{break-inside:avoid}
+.copy p.fr b{font-family:var(--f-util);font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.tag{font-family:var(--f-util);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);padding:0 5px;margin-right:6px;white-space:nowrap}
+.lens{border:2px solid var(--ink);background:var(--tint);padding:9px 11px;margin:0 0 .75em;break-inside:avoid;font-size:16px;line-height:1.4;text-align:left;hyphens:manual}
+.lens .lab{display:block;margin-bottom:3px}
+.lens .lab::after{content:""}
+.src{font-family:var(--f-util);font-size:13px;color:var(--ink-2);font-weight:500;text-align:left;hyphens:manual;break-inside:avoid}
+
+/* briefs */
+.briefs{column-width:255px;column-gap:26px;column-rule:1px solid var(--hair);padding-top:16px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.briefs div{break-inside:avoid;margin-bottom:16px}
+.briefs h3{font-family:var(--f-head);font-weight:800;font-size:19px;line-height:1.18;margin-bottom:4px;text-align:left}
+.foot{margin-top:26px;border-top:4px solid var(--ink);padding-top:10px;color:var(--ink-2);font-size:14.5px;max-width:84ch}
+
+/* accents */
+.sect{border-top-color:var(--red)}
+.sect h2{color:var(--red)}
+.status.ok{background:var(--slate);border-color:var(--slate)}
+.mark{background:linear-gradient(transparent 58%,var(--hl) 58%);font-weight:600}
+.redword{color:var(--red);font-weight:600}
+.lens{border-color:var(--slate)}
+.disc{break-inside:avoid;font-size:14.5px;font-style:italic;color:var(--ink-2);border-left:3px solid var(--red);padding-left:10px;margin:0 0 .75em;text-align:left}
+.sub{font-family:var(--f-util);text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:700;color:var(--slate);border-bottom:2px solid var(--slate);padding:16px 0 4px}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0;max-width:560px}
+.score div{border:2px solid var(--slate);padding:6px 8px}
+.score b{display:block;font-family:var(--f-head);font-size:24px;font-weight:800;line-height:1.1}
+.score small{font-family:var(--f-util);font-size:12px;color:var(--ink-2);display:block;line-height:1.25}
+
+/* photos: one column wide, at the top of the story's first column, like a printed paper */
+.pic{margin:2px 0 12px;min-width:0;break-inside:avoid}
+.pic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;max-width:100%;background:var(--tint)}
+.pic.pair .duo{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pic.pair img{aspect-ratio:4/5}
+.pic figcaption{font-size:13.5px;line-height:1.3;padding-top:5px;border-bottom:1px solid var(--hair);padding-bottom:6px;color:var(--ink);text-align:left;hyphens:manual}
+.pic .cr{display:block;font-family:var(--f-util);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);margin-top:2px}
+.pic .cr a{text-decoration:none}
+.briefs .mug{float:left;width:74px;height:92px;object-fit:cover;margin:3px 10px 4px 0;border:1px solid var(--hair)}
+@media (max-width:640px){
+  .pic img{aspect-ratio:16/9}
+  .pic.pair img{aspect-ratio:1/1}
+}
+@media (max-width:900px){
+  .nums{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .front{grid-template-columns:1fr}
+  .rail{border-left:0;padding-left:0;border-top:1px solid var(--ink);padding-top:18px}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .copy,.briefs{text-align:left}
+}
+</style>
+
+<div class="page" lang="en">
+  <div class="ears util"><span>No. 32</span><span>About a 12-minute read · Saturday edition</span></div>
+  <div class="mast">The Morning Ledger</div>
+  <div class="dateline util"><span>Saturday, December 12, 2026</span><span>Toronto · Ontario · Canada · U.S. · World</span></div>
+
+  <div class="nums">
+    <div class="num"><b>$477M</b><small>New government aid tied to Stellantis keeping its Brampton plant</small></div>
+    <div class="num"><b>$207M</b><small>Paid to Stellantis this year on top of that deal, CTV reports</small></div>
+    <div class="num"><b>$70B</b><small>Canada–India trade target by 2030, up from about $30B</small></div>
+    <div class="num"><b>Jan 25</b><small>When the House of Commons sits again</small></div>
+    <div class="num"><b>4</b><small>Killed in a Kyiv car explosion, including a Ukrainian general</small></div>
+    <div class="num"><b>2.75%</b><small>Bank of Canada policy rate after Wednesday’s hike</small></div>
+  </div>
+
+  <div class="front">
+    <article class="story lead">
+      <div class="kicker"><span class="status">Developing</span><span class="util">Lead story · Toronto · India · Trade</span></div>
+      <h3>Modi tells a huge Toronto rally a Canada–India trade deal is “taking final shape”</h3>
+      <p class="deck">Tens of thousands turned out, alongside Sikh-Canadian protesters; he meets Carney in Ottawa today.</p>
+      <div class="copy">
+      <p><span class="lab">What happened</span>Indian Prime Minister Narendra Modi opened his first visit to Canada in more than a decade with a rally in Toronto on Friday that drew <span class="mark">tens of thousands</span> of people, Global News reports. Sikh-Canadian protesters gathered as well. Modi told the crowd that a trade deal between the two countries is “taking final shape,” CBC News reports (headline only). He travels to Ottawa today, Saturday, to meet Prime Minister Mark Carney, who says he wants an “enhanced” trading relationship. Finance Minister François-Philippe Champagne called India trade a “scaling opportunity.” The deal under negotiation, a Comprehensive Economic Partnership Agreement (CEPA), aims to lift two-way trade from about $30 billion to <b>$70 billion by 2030</b>. No signed text has been released yet.</p>
+      <h4>The background</h4>
+      <p>Relations between the two countries collapsed in 2023 after then-prime minister Justin Trudeau said there was credible evidence linking Indian government agents to the killing of Sikh activist Hardeep Singh Nijjar in Surrey, B.C. India denied it, and both sides expelled diplomats. Carney, the Liberal prime minister since 2025, has worked to rebuild ties, partly to reduce Canada’s dependence on the U.S. market during the tariff war with President Donald Trump. A CEPA is a broad trade deal that cuts tariffs and also covers services and investment. The Toronto region has one of the world’s largest Indian diasporas, including many Sikh Canadians, some of whom support a separate Sikh homeland called Khalistan, which India’s government strongly opposes. Modi leads the Hindu-nationalist Bharatiya Janata Party (BJP).</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>Global News (centre).</b> Both scenes: a massive rally and protesters outside, with the trade goal in the background.</p>
+      <p class="fr"><b>CBC News (centre-left), headline only.</b> The deal is close: Modi’s “final shape” line leads.</p>
+      <p class="fr"><b>National Post (right), headline only.</b> The geopolitics: is Canada “teaming up with India to show Trump it has options?”</p>
+      <p class="fr"><b>Coverage gap.</b> We did not see statements from Sikh organizations or protest organizers in this morning’s sources.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Economy</span><span class="tag">Foreign relations</span><span class="tag">Daily life</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>A foreign leader holding a mass political rally on Canadian soil is legal and common, but it raises fair questions when that government is accused of interference here. Supporters of the reset say trade and engagement serve Canadians better than a freeze. Critics, including many Sikh Canadians, say a deal should wait for answers in the Nijjar case. Both peaceful rallies and peaceful protests are protected speech.</div>
+      <p class="src">Sources: <a href="https://globalnews.ca/politics/">Global News</a> · <a href="https://www.nationalnewswatch.com/">CBC News via National Newswatch</a> (headline) · <a href="https://www.nationalnewswatch.com/">National Post via National Newswatch</a> (headline)</p>
+      </div>
+    </article>
+
+    <aside class="rail">
+      <div>
+        <h2>The 60-second scan</h2>
+        <ol class="scan">
+          <li><span><b>India.</b> Modi rallies tens of thousands in Toronto and says a trade deal is “taking final shape”; he meets Carney today.</span></li>
+          <li><span><b>Trade.</b> U.S. Commerce Secretary Lutnick reportedly berated Carney in a meeting with Trump; Carney says no deal until “everything’s agreed.”</span></li>
+          <li><span><b>Autos.</b> The Stellantis Brampton deal is tied to up to $477M in government aid.</span></li>
+          <li><span><b>Washington.</b> The Senate cleared a key vote to avoid a shutdown, but the deadline was still looming.</span></li>
+          <li><span><b>Ukraine.</b> Trump says Putin agreed to a holiday ceasefire; a car bomb in Kyiv killed a general.</span></li>
+        </ol>
+      </div>
+      <div>
+        <h2>Watch list</h2>
+        <div class="watch">
+          <div><b>Today</b><span>Modi and Carney meet in Ottawa; a trade announcement is possible.</span></div>
+          <div><b>Dec 15</b><span>Bank of Canada Governor Tiff Macklem speaks.</span></div>
+          <div><b>Dec 18</b><span>Senate deadline for the final vote on C-39, the major projects bill.</span></div>
+          <div><b>Coming days</b><span>G20 summit in Miami; Eisenkot expected at the White House within weeks.</span></div>
+          <div><b>Jan 1</b><span>Possible higher U.S. auto tariffs.</span></div>
+          <div><b>Jan 25</b><span>House of Commons returns.</span></div>
+        </div>
+      </div>
+      <div>
+        <h2>Since yesterday</h2>
+        <div class="watch">
+          <div><b>Stellantis</b><span>Dollar figures emerge: up to $477M in new aid; see Ontario.</span></div>
+          <div><b>Shutdown</b><span>The Senate cleared a procedural hurdle on the stopgap.</span></div>
+          <div><b>Parliament</b><span>The House rose until Jan. 25; C-39 is now in the Senate’s hands.</span></div>
+          <div><b>Israel</b><span>Trump says it “was time” for Netanyahu to go.</span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="sect"><h2>Canada</h2><span>Federal politics and the economy</span></div>
+
+  <article class="story">
+    <div class="kicker"><span class="status disp">Disputed</span><span class="util">Trade · Canada–U.S.</span></div>
+    <h3>Lutnick reportedly berated Carney in front of Trump; Carney says no deal until “everything’s agreed”</h3>
+    <p class="deck">The account comes from unnamed sources; neither government has confirmed it in what we saw.</p>
+    <div class="copy">
+      <figure class="pic"><img src="data:image/jpeg;base64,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" alt="Mark Carney speaking at a podium"><figcaption>Prime Minister Mark Carney.<span class="cr"><a href="https://commons.wikimedia.org/wiki/File:Address_by_Mark_Carney_at_the_World_Economic_Forum_Annual_Meeting_2026.jpg">Photo: World Economic Forum / CC BY 4.0</a></span></figcaption></figure>
+      <p><span class="lab">What happened</span>U.S. Commerce Secretary Howard Lutnick “berated” Carney during a trade meeting with Trump in China, The Globe and Mail reports, citing unnamed sources (headline only; we could not read the article). We did not see the date of the meeting, what was said, or any response from Ottawa or Washington, so treat the account as <b>unconfirmed</b>. Separately, Carney told Global News on Thursday that a trade deal with the U.S. cannot happen “until everything’s agreed,” meaning Canada will not accept a partial deal that settles some tariffs while leaving others in place.</p>
+      <h4>The background</h4>
+      <p>Lutnick, a former Wall Street executive, runs the U.S. Commerce Department, which manages many of Trump’s tariffs. The U.S. has kept tariffs on Canadian steel, aluminum, autos and other goods for most of 2026, and talks have stopped and started several times. Carney has answered by courting other partners, a plan the Toronto Star calls his “middle powers” strategy: building ties with countries such as India, the European Union and Asian economies so Canada is less exposed to one market. About three-quarters of Canada’s exports still go to the U.S.</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>The Globe and Mail (centre-right), headline only.</b> A tense room: the Americans pressed Carney hard, in person.</p>
+      <p class="fr"><b>Global News (centre).</b> Carney’s position: hold out for a complete deal.</p>
+      <p class="fr"><b>Toronto Star (centre-left), analysis headline only.</b> The bigger picture: “Can he make it work?”</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Economy</span><span class="tag">Foreign relations</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>Anonymous-source stories can be accurate, but readers cannot judge the sources’ motives. If true, the account shows how personal and hardball U.S. trade diplomacy has become. Those who want a fast deal say Canada should give ground to end the tariffs; those who back Carney’s line say a bad deal signed under pressure would lock in damage for years.</div>
+      <p class="src">Sources: <a href="https://www.nationalnewswatch.com/">The Globe and Mail via National Newswatch</a> (headline) · <a href="https://globalnews.ca/politics/">Global News</a> · <a href="https://www.nationalnewswatch.com/">Toronto Star via National Newswatch</a> (headline)</p>
+    </div>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="status">Developing</span><span class="util">Conservatives · Leadership</span></div>
+    <h3>Poilievre says he is staying as Conservative leader as a Saskatchewan MP heads for the exit</h3>
+    <p class="deck">Columnists across the spectrum are debating whether the party’s strategy is working.</p>
+    <div class="copy">
+      <p><span class="lab">What happened</span>Conservative Leader Pierre Poilievre says he is staying on, The Globe and Mail reports (headline only). Regina-area Conservative MP Michael Kram is leaving: National Newswatch reports he will not run in the next federal election, while Global News describes him as resigning from federal politics. We could not confirm which, or when he would go. The news follows the party’s loss last week in the Brantford–Brant South by-election in Ontario. A Toronto Star analysis argues Poilievre’s promise of <span class="mark">tax cuts for everyone</span> is “a mathematical impossibility” (headline only).</p>
+      <h4>The background</h4>
+      <p>Poilievre has led the Conservative Party, the Official Opposition, since 2022. The party lost the April 2025 election to Carney’s Liberals, and Poilievre lost his own Ottawa-area seat before returning to the House through a by-election in Alberta. Since then, several commentators have described Carney as pulling centrist and moderate-conservative voters toward the Liberals, which shrinks the Conservatives’ room to grow. A by-election is a single-riding vote held when a seat becomes empty between general elections.</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>The Globe and Mail (centre-right), column headlines only.</b> “Carney should hope” Poilievre stays; another column asks if “Liberal-Conservatism” signals a political realignment.</p>
+      <p class="fr"><b>National Observer (left), headline only.</b> Provocative: “Pierre Poilievre is Justin Trudeau now.”</p>
+      <p class="fr"><b>Winnipeg Free Press (centre), headline only.</b> His “double dare” strategy “will fail.”</p>
+      <p class="fr"><b>Coverage gap.</b> We did not see right-leaning outlets defending Poilievre’s position this morning.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Policy</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>A strong opposition is what keeps a government accountable, whoever is in power. If the Conservatives are weakened and the NDP is rebuilding outside Parliament, Carney faces less pressure in the House. Conservatives argue the polls will turn once voters feel the cost of living; critics say the party must broaden beyond its base.</div>
+      <p class="src">Sources: <a href="https://www.nationalnewswatch.com/">The Globe and Mail, Toronto Star, National Observer, Winnipeg Free Press via National Newswatch</a> (headlines) · <a href="https://globalnews.ca/politics/">Global News</a></p>
+    </div>
+  </article>
+
+  <div class="sect"><h2>Ontario and Toronto</h2><span>Queen’s Park and City Hall</span></div>
+
+  <article class="story">
+    <div class="kicker"><span class="status">Developing</span><span class="util">Brampton · Autos · Jobs</span></div>
+    <h3>The price of keeping Stellantis in Brampton: up to $477 million in public aid</h3>
+    <p class="deck">Unifor says it is “not deterred” that no new vehicle has been promised.</p>
+    <div class="copy">
+      <p><span class="lab">What happened</span>Stellantis cancelled the sale of its idled Brampton assembly plant “in exchange for up to <span class="mark">$477 million</span> in government aid,” The Canadian Press reports (headline only). CTV News reports Stellantis will also receive <b>$207 million this year</b> on top of the new deal (headline only). Industry Minister Mélanie Joly set out the deal’s conditions, Global News reports, and the union Unifor said it was “not deterred” by the lack of a new vehicle program. We have not seen how these figures relate to the “up to $159 million a year” for workers reported on Friday, so the total public cost is not yet clear.</p>
+      <h4>The background</h4>
+      <p>The Brampton plant, just west of Toronto, has been idle since December 2023. Stellantis, maker of Jeep, Chrysler and Dodge, paused a retooling for the Jeep Compass in 2025 after U.S. tariffs on Canadian cars and moved that work to Illinois. Last month it announced a sale to Roshel, an armoured-vehicle maker; Ottawa called that a betrayal and threatened to claw back money from a 2022 subsidy deal. Friday’s agreement keeps the plant with Stellantis for three years while partners and new uses are found. Unifor represents about 2,200 workers there.</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>The Canadian Press (wire), headline only.</b> A transaction: the sale is off in exchange for aid.</p>
+      <p class="fr"><b>CTV News (centre), headline only.</b> The cost: counts this year’s payments plus the new deal.</p>
+      <p class="fr"><b>Global News (centre).</b> The terms and the union’s view.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Economy</span><span class="tag">Daily life</span><span class="tag">Policy</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>The debate is about what taxpayers get in return. Supporters say keeping auto capacity in the GTA is worth paying for while U.S. tariffs last. Fiscal conservatives and some on the left ask why a profitable multinational gets hundreds of millions without a guaranteed product. Publishing the full conditions would let voters judge.</div>
+      <p class="src">Sources: <a href="https://www.nationalnewswatch.com/">The Canadian Press and CTV News via National Newswatch</a> (headlines) · <a href="https://globalnews.ca/politics/">Global News</a></p>
+    </div>
+  </article>
+
+  <div class="briefs">
+    <div><h3>Northlander train is back</h3><p>Passenger rail between Toronto and northern Ontario has returned after a 14-year gap, covering about 800 km and 16 communities, Global News reports. The Ford government revived the route. <a href="https://globalnews.ca/politics/">Global News</a>.</p></div>
+    <div><h3>Queen’s Park and City Hall: quiet</h3><p>We found no new, dated Ontario legislature or Toronto council news this morning. Toronto’s projected budget gap remains the city story to watch.</p></div>
+  </div>
+
+  <div class="sect"><h2>United States</h2><span>Washington and the states</span></div>
+
+  <article class="story">
+    <div class="kicker"><span class="status">Developing</span><span class="util">Congress · Shutdown</span></div>
+    <h3>Senate clears a key hurdle to avoid a shutdown as the deadline arrives</h3>
+    <p class="deck">We could not confirm this morning whether the final bill passed in time.</p>
+    <div class="copy">
+      <p><span class="lab">What happened</span>The U.S. Senate cleared “a key hurdle to avert shutdown, but midnight deadline still looms,” Fox News reported Friday (headline only). That suggests a procedural vote to move the House-passed stopgap spending bill forward succeeded. We did not see the vote count, how long the stopgap lasts, or whether the final vote and Trump’s signature happened before funding ran out, so a brief lapse cannot be ruled out. On Thursday, Senate Republicans had criticized House Republicans for “handing Schumer leverage,” Fox reported.</p>
+      <h4>The background</h4>
+      <p>Congress must pass spending laws to keep federal departments open. A stopgap, or “continuing resolution,” keeps money flowing at current levels for a set time. Republicans control both chambers until January, when Democrats, who won November’s midterms, take over. Most Senate bills need 60 of 100 votes, so some Democrats must agree. A short stopgap pushes the next budget fight into the new Congress, when Democrats hold more power. Chuck Schumer is the Senate’s Democratic leader.</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>Fox News (right), headline only.</b> Progress, with suspense: “deadline still looms.”</p>
+      <p class="fr"><b>Coverage gap.</b> We did not see centre or left-leaning U.S. coverage of the vote this morning.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Policy</span><span class="tag">Economy</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>Near-miss shutdowns have become routine in Washington, which critics on all sides say erodes trust in government. In a lame-duck period, between an election and the new Congress, the outgoing majority must decide how much to settle now versus leave to the winners.</div>
+      <p class="src">Sources: <a href="https://www.foxnews.com/politics">Fox News</a> (headlines)</p>
+    </div>
+  </article>
+
+  <div class="sect"><h2>World</h2><span>Geopolitics and what it means for Canada</span></div>
+
+  <article class="story">
+    <div class="kicker"><span class="status ok">Confirmed</span><span class="util">Israel · U.S.</span></div>
+    <h3>Trump says it “was time” for Netanyahu to go and expects better ties with Eisenkot</h3>
+    <div class="copy">
+      <p><span class="lab">What happened</span>President Trump said “it was time” for Benjamin Netanyahu to leave office and predicted “much better” relations with Israel’s new prime minister, former army chief Gadi Eisenkot, CBS News reports. U.S. Ambassador to Israel Mike Huckabee told CBS that Eisenkot will likely visit the White House in “a matter of weeks.” Carney said on Thursday he hopes to work “constructively” with the new government.</p>
+      <h4>The background</h4>
+      <p>Israel’s parliament, the Knesset, voted this week to replace Netanyahu, leader of the right-wing Likud party and the country’s longest-serving prime minister, with a centrist coalition led by Eisenkot. Trump had been one of Netanyahu’s closest allies, which makes his quick embrace of the new leader notable. Canada’s ties with Netanyahu’s government had grown tense over the war in Gaza.</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>CBS News (centre).</b> A U.S. pivot: Trump and his ambassador welcome the new government.</p>
+      <p class="fr"><b>Fox News (right), headline only.</b> “Trump renders verdict on Netanyahu exit.”</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Foreign relations</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>Israeli voters’ representatives changed the government, but foreign leaders’ reactions still matter to how much room it has. Netanyahu’s supporters may see Trump’s words as abandonment; his critics see a chance for new diplomacy on Gaza and Iran.</div>
+      <p class="src">Sources: <a href="https://www.cbsnews.com/world/">CBS News</a> · <a href="https://www.foxnews.com/politics">Fox News</a> (headline)</p>
+    </div>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="status disp">Disputed</span><span class="util">Ukraine · Russia</span></div>
+    <h3>Trump says Putin agreed to a holiday ceasefire as a car bomb kills a general in Kyiv</h3>
+    <div class="copy">
+      <p><span class="lab">What happened</span>Trump says Russian President Vladimir Putin agreed to a holiday ceasefire in Ukraine covering New Year’s and Orthodox Christmas, which falls on Jan. 7, CBS News reports. We did not see confirmation from the Kremlin or from Kyiv, so the claim is labelled disputed. Separately, a car explosion in Kyiv killed <span class="mark">four people</span>, including a Ukrainian general; Ukrainian prosecutors call it a terror attack.</p>
+      <h4>The background</h4>
+      <p>Russia launched its full-scale invasion of Ukraine in February 2022. Several short truces have been announced during the war and broken quickly. Canada is one of Ukraine’s major military and financial backers and has a large Ukrainian-Canadian community. Putin used a year-end press conference this week to boast of Russia’s nuclear arsenal.</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>CBS News (centre).</b> Reports Trump’s claim and the Kyiv attack side by side.</p>
+      <p class="fr"><b>Coverage gap.</b> We did not see Russian or Ukrainian official responses, or right-leaning coverage.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Foreign relations</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>A ceasefire announced by a third party, before either side confirms it, is a hope rather than a fact. Supporters of Trump’s approach say direct talks with Putin are the only way to end the war; critics worry about pressure on Ukraine, a democracy, to accept terms set by its invader.</div>
+      <p class="src">Sources: <a href="https://www.cbsnews.com/world/">CBS News</a></p>
+    </div>
+  </article>
+
+  <div class="sect"><h2>Technology</h2><span>AI, platforms and the people who govern them</span></div>
+
+  <article class="story">
+    <div class="kicker"><span class="status">Developing</span><span class="util">Intelligence · Economy</span></div>
+    <h3>Canada’s new spy strategy includes gathering economic intelligence on “competitors”</h3>
+    <div class="copy">
+      <p><span class="lab">What happened</span>The government’s new intelligence strategy includes collecting economic intelligence on “competitors,” Global News reports, not only on hostile states. Former Canadian spy chiefs warned Carney to “tread carefully” with the new foreign spy service, the Toronto Star reports (headline only). Economic intelligence means secret information on things like trade positions, technology and industrial plans, which in practice can involve allies as well as rivals.</p>
+      <p class="src">Sources: <a href="https://globalnews.ca/politics/">Global News</a> · <a href="https://www.nationalnewswatch.com/">Toronto Star via National Newswatch</a> (headline)</p>
+    </div>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="status ok">Confirmed</span><span class="util">Security · Data</span></div>
+    <h3>Counter-intelligence officer demoted and fined $20,000 over a leak</h3>
+    <div class="copy">
+      <p><span class="lab">What happened</span>A Canadian counter-intelligence officer has been sentenced to a demotion and a $20,000 fine over an intelligence leak, The Canadian Press reports (headline only). We did not see the officer’s name, agency or what was leaked. The case lands as Ottawa expands its spy services and promises homegrown encryption to protect secrets.</p>
+      <p class="src">Sources: <a href="https://www.nationalnewswatch.com/">The Canadian Press via National Newswatch</a> (headline)</p>
+    </div>
+  </article>
+
+  <div class="sub">Tech in 30 seconds</div>
+  <div class="briefs">
+    <div><h3>AI on the G20 agenda</h3><p>Carney, who this week called AI’s existential risk “manageable,” still plans to raise it with Trump in Miami. <a href="https://globalnews.ca/tech/">Global News</a>.</p></div>
+    <div><h3>Carney’s book, revised</h3><p>A reprint of Carney’s book Value(s) is “weaker on climate, softer on China,” CBC News reports (headline only).</p></div>
+    <div><h3>Thin morning</h3><p>Our tech searches returned no other new, dated items. We are not padding this section.</p></div>
+  </div>
+
+  <div class="sect"><h2>Pop culture</h2><span>Sports, music and celebrity</span></div>
+  <div class="sub">Sports</div>
+  <article class="story">
+    <div class="kicker"><span class="status ok">Confirmed</span><span class="util">Raptors</span></div>
+    <h3>Raptors host the Spurs on Wednesday</h3>
+    <div class="copy">
+      <p><span class="lab">What happened</span>The Raptors’ next listed home game is against the San Antonio Spurs on Wednesday, Dec. 16, at 7:30 p.m. at Scotiabank Arena, according to NBA.com. Our sports search returned no fresh Leafs or Raptors scores this morning, so we are not reporting results.</p>
+      <p class="src">Sources: <a href="https://www.nba.com/raptors/game/0022600374-spurs-vs-raptors-toronto-on-12-16-2026">NBA.com</a></p>
+    </div>
+  </article>
+  <div class="sub">Music</div>
+  <div class="briefs">
+    <div><h3>Nothing dated</h3><p>We found no new, dated music news today.</p></div>
+  </div>
+  <div class="sub">Celebrity</div>
+  <div class="briefs">
+    <div><h3>Nothing dated</h3><p>Our entertainment source loaded without any stories. We would rather leave this empty than guess.</p></div>
+  </div>
+
+  <div class="sect"><h2>In brief</h2><span>Also worth knowing</span></div>
+  <div class="briefs">
+    <div><h3>Blindspot: Liberals and the MCGA buttons</h3><p><span class="status">Blindspot</span> After a copyright lawsuit, the Liberal Party admitted it planted “Make Canada Great Again” buttons, CBC News reports (headline only). The buttons echo Trump’s slogan and were used to link opponents to him. We saw it in only one outlet. <a href="https://www.nationalnewswatch.com/">CBC News via National Newswatch</a>.</p></div>
+    <div><h3>House rises until Jan. 25</h3><p>MPs left for the holidays after passing the major projects bill, C-39, which now faces a Senate vote by Dec. 18. <a href="https://globalnews.ca/politics/">Global News</a>.</p></div>
+    <div><h3>New Senate group talk</h3><p>Talk of forming another Senate group has resurfaced, the Hill Times reports (headline only). <a href="https://www.nationalnewswatch.com/">Hill Times via National Newswatch</a>.</p></div>
+    <div><h3>Milwaukee mosque shooting</h3><p>Police called a shooting at a Milwaukee mosque a “targeted attack.” Two people died, including the suspect. <a href="https://globalnews.ca/politics/">Global News</a>.</p></div>
+    <div><h3>Iran shuts down to save fuel</h3><p>Iran ordered its second nationwide shutdown in a week to conserve fuel, CBS reports. <a href="https://www.cbsnews.com/world/">CBS News</a>.</p></div>
+    <div><h3>Wainwright fire inquiry</h3><p>Former Supreme Court justice Sheilah Martin will lead the board probing the deadly fire at CFB Wainwright in Alberta. <a href="https://www.nationalnewswatch.com/">The Canadian Press</a> (headline).</p></div>
+  </div>
+
+  <p class="foot">The Morning Ledger is a personal, non-partisan briefing by Sebastian Gahan, compiled each morning from outlets across the spectrum. Labels: Confirmed (solid), Developing (outlined), Disputed (dashed). Where we saw only a headline or summary, the story says so. <a href="https://morning-ledger.sebastiangahan.workers.dev/">Website and archive</a>.</p>
+</div>
+</body></html>
