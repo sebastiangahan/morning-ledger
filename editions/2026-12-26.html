@@ -1,0 +1,406 @@
+<title>The Morning Ledger</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- EDITORIAL RULES FOR EVERY EDITION
+     Reader: an educated person who does not follow politics. Say who each person is and which party they lead the
+     first time they appear, explain every institution or acronym in a clause, and give each story a "The background" paragraph.
+     Fact-first and non-partisan. Only attribute framing actually found in that outlet. Flag anything unverified.
+     Look: white page, black type, with small accents only: muted red (--red) for section rules and key figures, dark slate (--slate)
+     for labels, soft highlight (.mark) on key numbers. Numbers sit in black circles or ruled boxes. Justified newspaper columns.
+     SECTIONS: after World, add "Technology" (2 full stories in the usual format plus "Tech in 30 seconds" with 3 briefs; if covering
+     Anthropic, add the disclosure line that this newsletter is made with help from Claude) and "Pop culture" with sub-heads Sports
+     (one story, Toronto teams first, with a .score box if useful), Music (3 briefs) and Celebrity (3 briefs); then "In brief". Same
+     status labels and sourcing rules. Copy the markup and CSS of the most recent edition.
+     TECH AND POP CULTURE ARE REQUIRED EVERY DAY, never skipped. On top of the task's research cap, add these 3 calls to round 1:
+     WebSearch "technology AI news today Canada", WebSearch "Toronto Maple Leafs Raptors Blue Jays news today", and
+     WebSearch "music celebrity entertainment news today". Write Technology and Pop culture only from those results (keep briefs
+     short if facts are thin, and flag anything single-sourced).
+     PHOTOS (before publishing): git clone https://github.com/sebastiangahan/morning-ledger. Follow photos/STYLE.md exactly. Reuse
+     photos already in photos/credits.json. For new names (main person or place per story), append "Full Name | hint" to
+     photos/wanted.txt (hint must appear in the Wikidata description), commit and push, then poll git pull for up to 5 minutes
+     until photos/candidates/<slug>/ appears. Look at the candidate images, write the best as the third field
+     ("Name | hint | File:....jpg"), push, and wait for photos/<slug>.jpg to update. Embed each chosen photo as a data: URI JPEG
+     about 560px wide (quality ~72) in <figure class="pic"> as the first child of the story's .copy, with a one-line caption and
+     <span class="cr">Photo: author / licence</span> linking the Commons source. Two people: .pic.pair. Briefs: img.mug. No photo
+     if nothing meets the standard. Never use non-free or agency photos.
+     VLOG KIT (do this after publishing every edition): he records a 60 to 90 second Instagram news vlog from the edition.
+     Using only facts in today's edition, write /mnt/project-files/briefing/vlog/YYYY-MM-DD/kit.md, following the layout of the
+     most recent earlier kit.md in /mnt/project-files/briefing/vlog/ (read it once): a script of about 180 to 200 spoken words in
+     casual first person, a 5-second hook, the 3 stories most relevant to a young Toronto viewer (what happened, why you should
+     care, one neutral line on how each side sees it), and the close "Full breakdown, with how the left and right are covering it,
+     is in my daily briefing. Link in bio." On-screen cues in [brackets] with timestamps; then Wikimedia Commons search links
+     (https://commons.wikimedia.org/w/index.php?search=Name+Here) for each person or place named, a ready-to-paste caption with
+     5 to 6 hashtags, and a line telling him to double-check numbers. Also write subtitles.srt in the same folder.
+     Never put the script, caption or vlog kit in the email (subscribers may get it). Put the spoken script (no cues) and the
+     caption in the run's final message in Claude instead.
+     EMAIL: HTML, copying the layout of the latest /mnt/project-files/briefing/email/YYYY-MM-DD.html exactly (logo header, date
+     bar, italic 2-sentence intro, 7 to 8 stories each with a red section kicker, bold headline and a 3-sentence paragraph of
+     plain facts from the edition, black "Read the full edition" button, a red "Visit the website and archive" link to the README.md site address under it, footer). No numbered lists. Save today's copy there.
+     This EMAIL rule overrides the task's "plain body: the five scan lines" instruction. Send it with send_message htmlBody,
+     a one-line plain body with the link, and the logo as the first attachment: content = the exact text of
+     /mnt/project-files/briefing/logo/email-logo.b64, filename "ledger-logo.png", inline true, mimeType "image/png" (src="cid:att0").
+     FINAL MESSAGE: after the task's three lines, add "TODAY'S VLOG SCRIPT", the spoken script (no cues) and the caption.
+     BUILD NOTE: when copying the head, start at the "<title>" line and drop any lines above it.
+     PUBLIC SITE (after publishing): git clone --depth 1 https://github.com/sebastiangahan/morning-ledger, copy the new edition
+     file in as editions/YYYY-MM-DD.html, run python3 build.py once to check it builds, commit only editions/ with the message
+     "Edition YYYY-MM-DD", and git push origin main (retry up to 4 times on network errors). Cloudflare then publishes it at https://morning-ledger.sebastiangahan.workers.dev/.
+     If the push fails, say so in the final message. The email footer's "Website and archive" link uses the site address in README.md. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: a broadsheet in black and white with small accents: a muted red for section rules and key figures, dark slate for labels, and colour news photos sized like a printed paper. Masthead, a boxed figures strip, a front page with the lead story beside a
+   rail (scan + watch list), then section pages whose stories run in justified columns with column rules. Single light look by choice. */
+:root{
+  --paper:#ffffff; --ink:#000000; --ink-2:#444444; --hair:#bdbdbd; --tint:#f3f3f3; --red:#a8141f; --slate:#2e3236; --hl:#ebe5e3;
+  --f-mast:"Bodoni Moda","Playfair Display","Times New Roman",serif;
+  --f-head:"Playfair Display",Georgia,"Times New Roman",serif;
+  --f-body:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-util:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  color-scheme:light;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17.5px;line-height:1.46}
+.page{max-width:1140px;margin:0 auto;padding-block:18px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit;text-decoration-color:var(--hair);text-underline-offset:2px}
+a:hover{text-decoration-color:var(--ink)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+.util{font-family:var(--f-util);text-transform:uppercase;letter-spacing:.09em;font-size:12px;font-weight:600}
+
+/* masthead */
+.ears{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink-2)}
+.mast{text-align:center;font-family:var(--f-mast);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;
+  font-size:clamp(34px,8.4vw,88px);line-height:1;padding:10px 0 12px}
+.dateline{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0}
+
+/* figures strip */
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:14px 0;border-bottom:1px solid var(--ink)}
+.num{border:2px solid var(--ink);padding:8px 10px;min-width:0}
+.num b{display:block;font-family:var(--f-head);font-weight:800;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.1}
+.num small{display:block;font-family:var(--f-util);font-size:13px;line-height:1.25;margin-top:3px;color:var(--ink-2)}
+
+/* section header */
+.sect{display:flex;align-items:center;gap:12px;margin-top:30px;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0}
+.sect h2{font-family:var(--f-util);text-transform:uppercase;letter-spacing:.16em;font-size:15px;font-weight:700}
+.sect span{color:var(--ink-2);font-size:14px;font-style:italic}
+
+/* front page */
+.front{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;padding-top:18px}
+.front>*{min-width:0}
+.rail{border-left:1px solid var(--ink);padding-left:22px;display:grid;gap:22px;align-content:start}
+.rail h2{font-family:var(--f-head);font-weight:800;font-size:23px;line-height:1.1;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+.scan{list-style:none;padding:0;counter-reset:s;display:grid;gap:12px;font-size:16px;line-height:1.38}
+.scan li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px}
+.scan li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);
+  font-family:var(--f-util);font-weight:700;font-size:15px;display:grid;place-items:center;margin-top:1px}
+.watch{display:grid;gap:9px;font-size:15.5px;line-height:1.35}
+.watch div{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:start}
+.watch b{font-family:var(--f-util);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1.5px solid var(--ink);padding:2px 4px;text-align:center}
+
+/* story */
+.story{padding:18px 0 20px;border-bottom:1px solid var(--ink)}
+.front .story{padding-top:0;border-bottom:0}
+.kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.status{font-family:var(--f-util);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;border:1.5px solid var(--ink);padding:1px 6px;white-space:nowrap}
+.status.ok{background:var(--ink);color:var(--paper)}
+.status.disp{border-style:dashed}
+.story h3{font-family:var(--f-head);font-weight:800;font-size:clamp(24px,3.1vw,33px);line-height:1.1;text-wrap:balance;max-width:26em}
+.lead h3{font-size:clamp(30px,4.6vw,48px)}
+.deck{font-style:italic;color:var(--ink-2);font-size:19px;line-height:1.35;margin-top:8px;max-width:60ch}
+.copy{margin-top:14px;column-width:255px;column-gap:26px;column-rule:1px solid var(--hair);text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.lead .copy{column-width:300px}
+.copy p{margin:0 0 .75em}
+.lab{font-family:var(--f-util);text-transform:uppercase;letter-spacing:.07em;font-size:12.5px;font-weight:700;margin-right:6px}
+.lab::after{content:" ▪"}
+.copy h4{font-family:var(--f-util);text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;font-weight:700;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:3px 0;margin:.4em 0 .6em;text-align:left;break-after:avoid}
+.copy p.fr{break-inside:avoid}
+.copy p.fr b{font-family:var(--f-util);font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.tag{font-family:var(--f-util);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);padding:0 5px;margin-right:6px;white-space:nowrap}
+.lens{border:2px solid var(--ink);background:var(--tint);padding:9px 11px;margin:0 0 .75em;break-inside:avoid;font-size:16px;line-height:1.4;text-align:left;hyphens:manual}
+.lens .lab{display:block;margin-bottom:3px}
+.lens .lab::after{content:""}
+.src{font-family:var(--f-util);font-size:13px;color:var(--ink-2);font-weight:500;text-align:left;hyphens:manual;break-inside:avoid}
+
+/* briefs */
+.briefs{column-width:255px;column-gap:26px;column-rule:1px solid var(--hair);padding-top:16px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.briefs div{break-inside:avoid;margin-bottom:16px}
+.briefs h3{font-family:var(--f-head);font-weight:800;font-size:19px;line-height:1.18;margin-bottom:4px;text-align:left}
+.foot{margin-top:26px;border-top:4px solid var(--ink);padding-top:10px;color:var(--ink-2);font-size:14.5px;max-width:84ch}
+
+/* accents */
+.sect{border-top-color:var(--red)}
+.sect h2{color:var(--red)}
+.status.ok{background:var(--slate);border-color:var(--slate)}
+.mark{background:linear-gradient(transparent 58%,var(--hl) 58%);font-weight:600}
+.redword{color:var(--red);font-weight:600}
+.lens{border-color:var(--slate)}
+.disc{break-inside:avoid;font-size:14.5px;font-style:italic;color:var(--ink-2);border-left:3px solid var(--red);padding-left:10px;margin:0 0 .75em;text-align:left}
+.sub{font-family:var(--f-util);text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:700;color:var(--slate);border-bottom:2px solid var(--slate);padding:16px 0 4px}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0;max-width:560px}
+.score div{border:2px solid var(--slate);padding:6px 8px}
+.score b{display:block;font-family:var(--f-head);font-size:24px;font-weight:800;line-height:1.1}
+.score small{font-family:var(--f-util);font-size:12px;color:var(--ink-2);display:block;line-height:1.25}
+
+/* photos: one column wide, at the top of the story's first column, like a printed paper */
+.pic{margin:2px 0 12px;min-width:0;break-inside:avoid}
+.pic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;max-width:100%;background:var(--tint)}
+.pic.pair .duo{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pic.pair img{aspect-ratio:4/5}
+.pic figcaption{font-size:13.5px;line-height:1.3;padding-top:5px;border-bottom:1px solid var(--hair);padding-bottom:6px;color:var(--ink);text-align:left;hyphens:manual}
+.pic .cr{display:block;font-family:var(--f-util);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);margin-top:2px}
+.pic .cr a{text-decoration:none}
+.briefs .mug{float:left;width:74px;height:92px;object-fit:cover;margin:3px 10px 4px 0;border:1px solid var(--hair)}
+@media (max-width:640px){
+  .pic img{aspect-ratio:16/9}
+  .pic.pair img{aspect-ratio:1/1}
+}
+@media (max-width:900px){
+  .nums{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .front{grid-template-columns:1fr}
+  .rail{border-left:0;padding-left:0;border-top:1px solid var(--ink);padding-top:18px}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .copy,.briefs{text-align:left}
+}
+</style>
+<div class="page" lang="en">
+  <div class="ears util"><span>No. 46</span><span>About a 12-minute read · Boxing Day edition</span></div>
+  <div class="mast">The Morning Ledger</div>
+  <div class="dateline util"><span>Saturday, December 26, 2026</span><span>Toronto · Ontario · Canada · U.S. · World</span></div>
+
+  <div class="nums">
+    <div class="num"><b>69.6¢</b><small>The loonie in U.S. cents on Dec. 23, below 70 cents since early December</small></div>
+    <div class="num"><b>2.75%</b><small>Bank of Canada policy rate after its Dec. 9 hike</small></div>
+    <div class="num"><b>2.4%</b><small>Canada’s annual inflation in November, down from 3.1% in October</small></div>
+    <div class="num"><b>88,000</b><small>Unpaid volunteers in Germany’s disaster relief agency, a model one advocate wants here</small></div>
+    <div class="num"><b>48 hrs</b><small>Length of the first U.S.-brokered Ukraine truce, which has now ended</small></div>
+    <div class="num"><b>2</b><small>More short truces planned: Dec. 31 to Jan. 2 and Jan. 6 to 8</small></div>
+  </div>
+
+  <div class="front">
+    <article class="story lead">
+      <div class="kicker"><span class="status">Developing</span><span class="util">Lead story · World · NATO · Ukraine</span></div>
+      <h3>Finland downs a likely Russian missile as strikes on Kyiv resume after the truce</h3>
+      <p class="deck">Carney condemned the incursion into Finnish airspace; hours after the first Christmas ceasefire expired, Kyiv’s mayor reported Russian missiles over the capital.</p>
+      <div class="copy">
+      <p><span class="lab">What happened</span>Finnish fighter jets shot down an object that Finland’s president says was “highly likely” a Russian cruise missile carrying explosives, CBS News reports. Prime Minister Mark Carney condemned the suspected missile in Finnish airspace on Christmas Day, according to a CBC headline. Separately, Russia fired missiles at Kyiv after the first of three U.S.-brokered 48-hour holiday ceasefires expired on Friday afternoon, Toronto time, the city’s mayor said, according to CBS. <b>We saw these as headlines and short summaries; casualty figures, Moscow’s response and how the missile entered Finnish airspace were not in what we read.</b> Two more truces are scheduled, Dec. 31 to Jan. 2 and Jan. 6 to 8.</p>
+      <h4>The background</h4>
+      <p>Finland shares a 1,340-kilometre border with Russia and joined NATO, the Western military alliance, in 2023 after Russia’s full-scale invasion of Ukraine. NATO members, including Canada, have pledged to treat an attack on one as an attack on all under Article 5 of the alliance treaty; an object shot down over a member’s territory is serious but does not by itself trigger that clause, and members usually consult first. A cruise missile flies low and can be steered, unlike a ballistic missile, which arcs high. Russia holds about a fifth of Ukraine. The Trump administration has pushed both sides toward a deal, and the Kremlin has said nothing beyond the three short truces has been agreed. Earlier this week, a Russian drone hit Canadian diplomatic housing in Kyiv, and Ottawa summoned Russia’s ambassador.</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>CBS News (centre-left).</b> Leads with Finland’s own assessment and the return of strikes on Kyiv the moment the truce lapsed.</p>
+      <p class="fr"><b>CBC (centre-left, public broadcaster).</b> The Canadian angle: Carney’s condemnation (headline seen on National Newswatch).</p>
+      <p class="fr">We did not see right-leaning coverage of either story this morning.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Foreign relations</span><span class="tag">Policy</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>Deterrence rests on credibility: if probing a NATO country’s airspace carries no cost, it may happen again. Hawks argue for a firm, united response; others warn that escalation with a nuclear power must be handled carefully and that facts should be established first. For Canada, which leads a NATO brigade in Latvia, the question is concrete.</div>
+      <p class="src">Sources: <a href="https://www.cbsnews.com/news/finnish-president-says-downed-object-was-highly-likely-a-russian-cruise-missile/">CBS News</a> · <a href="https://www.cbsnews.com/news/russia-ukraine-christmas-ceasefire-ends-attacks/">CBS News (Kyiv)</a> · <a href="https://www.cbc.ca/news/world/russia-cruise-missile-finland-9.7474885">CBC</a> (headline)</p>
+      </div>
+    </article>
+
+    <aside class="rail">
+      <div>
+        <h2>The 60-second scan</h2>
+        <ol class="scan">
+          <li><span><b>Finland.</b> Finnish jets shot down a likely Russian cruise missile; Carney condemned it.</span></li>
+          <li><span><b>Kyiv.</b> Russian missiles hit the capital as the first Christmas truce expired.</span></li>
+          <li><span><b>Loonie.</b> The dollar sits below 70 U.S. cents as U.S. rates outpace Canada’s.</span></li>
+          <li><span><b>Volunteers.</b> An advocate wants a German-style civilian disaster corps for Canada.</span></li>
+          <li><span><b>Washington.</b> Trump heads into 2027 facing a Democratic Congress and pushback from his own party.</span></li>
+        </ol>
+      </div>
+      <div>
+        <h2>Watch list</h2>
+        <div class="watch">
+          <div><b>Dec 31</b><span>Second 48-hour Ukraine truce begins, to Jan. 2.</span></div>
+          <div><b>Jan 1</b><span>Possible U.S. car tariff rise on Canada.</span></div>
+          <div><b>Jan 3</b><span>Democrats take control of the U.S. Congress.</span></div>
+          <div><b>Jan 6</b><span>Third truce, for Orthodox Christmas, to Jan. 8.</span></div>
+          <div><b>Jan 12</b><span>Defense Secretary Pete Hegseth before senators on the Iran war.</span></div>
+        </div>
+      </div>
+      <div>
+        <h2>Since yesterday</h2>
+        <div class="watch">
+          <div><b>Truce</b><span>The first 48-hour pause ended on schedule, and strikes on Kyiv resumed (see lead).</span></div>
+          <div><b>Cash</b><span>No new word from the Bank of Canada on withdrawals since its Christmas Eve reassurance.</span></div>
+          <div><b>Defence bill</b><span>Fox explains why Congress can’t be recalled to pass it before January.</span></div>
+          <div><b>Cuba</b><span>Trinidad and Tobago is pulling diplomats from Havana (see World).</span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="sect"><h2>Canada</h2><span>Federal politics and the economy</span></div>
+
+  <article class="story">
+    <div class="kicker"><span class="status ok">Confirmed</span><span class="util">Emergencies · Public safety</span></div>
+    <h3>With threats rising, an advocate pitches a German-style volunteer disaster corps</h3>
+    <p class="deck">Germany trains 88,000 unpaid civilians for floods, fires and blackouts; Canada leans on its military instead.</p>
+    <div class="copy">
+      <p><span class="lab">What happened</span>Eva Cohen, the German-born founder of Civil Protection Youth Canada, a non-profit she started in 2019 to train young people for disasters, told The Canadian Press that Germany’s model is “very well suited for Canada, and that is because the response is always local.” Germany’s Federal Agency for Technical Relief, known as THW, trains and equips about <span class="mark">88,000</span> unpaid volunteers from 669 local branches, backed by 2,200 full-time staff. Adults get 120 hours of free training, and federal law requires employers to release volunteers for call-outs, with the government reimbursing their wages. Cohen argues Canada’s system is reactive: Ottawa sends help only after a province asks.</p>
+      <h4>The background</h4>
+      <p>In Canada, provinces and cities lead emergency response, and when they are overwhelmed by floods or wildfires the federal government most often sends the Canadian Armed Forces, a growing strain on the military. A House of Commons defence committee has recommended a national volunteer database and an engineering corps. Ottawa restored funding for the cadet program last month. The idea lands in a week of security warnings: the government has told households to keep 72 hours of cash on hand in case cyberattacks disrupt payments. An Angus Reid poll from June 2025 found more than 70% support for a year of mandatory national service, though only 43% backed a military draft.</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>The Canadian Press (wire, centre).</b> A policy explainer: a ready-made foreign model set against Canada’s reliance on troops.</p>
+      <p class="fr">We saw no party reaction and no right- or left-leaning commentary on the proposal.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Policy</span><span class="tag">Daily life</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>Civic volunteering appeals across the spectrum: conservatives often frame it as self-reliance and duty, progressives as community and public service. The debates are over cost, whether employers should be compelled to release workers, and how far Ottawa should reach into a field the Constitution largely leaves to the provinces.</div>
+      <p class="src">Sources: <a href="https://nationalnewswatch.com/2026/12/25/with-threats-rising-crisis-response-advocate-touts-german-volunteer-model-for-canada">Canadian Press via National Newswatch</a></p>
+    </div>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="status ok">Confirmed</span><span class="util">Economy · Dollar · Interest rates</span></div>
+    <h3>Loonie stuck below 70 U.S. cents as the two countries’ interest rates drift apart</h3>
+    <p class="deck">The Fed has raised faster than the Bank of Canada, and investors now watch that gap more than oil.</p>
+    <div class="copy">
+      <p><span class="lab">What happened</span>The Canadian dollar closed at <span class="mark">69.59</span> U.S. cents on Dec. 23, according to Reuters figures cited by The Hub, after slipping through 70 cents earlier this month. The Bank of Canada raised its key rate a quarter point to 2.75% on Dec. 9, but the U.S. Federal Reserve’s rate is higher, at 4% to 4.25%, and Canada’s two-year bond yield sits about 1.58 points below the U.S. one. Canadian inflation slowed to 2.4% in November from 3.1% in October; U.S. inflation is 3.7%. Governor Tiff Macklem said the hike puts Canada’s rate in the “middle of the neutral zone.” “It’s very hard for the Bank of Canada to follow the Fed,” IG Wealth’s Gauthier told the outlet. Investors see about a 75% chance the bank holds in January.</p>
+      <h4>The background</h4>
+      <p>An exchange rate is the price of one currency in another. When U.S. interest rates are higher, investors earn more holding U.S. dollars, which pulls money south and weakens the loonie. A weaker dollar makes imports, U.S. travel and many groceries dearer for Canadians but helps exporters, whose goods get cheaper abroad, a partial cushion against U.S. tariffs. The Bank of Canada sets its rate independently of government to keep inflation near 2%. iA Financial’s Sébastien Mc Mahon puts the loonie’s fair value at 80 to 82 cents; its record low was 61.79 cents in January 2002. A Bank of Canada summary released this week said it hiked to guard against lingering costs even as oil prices slid.</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>The Hub (centre-right, independent).</b> A markets story: the rate gap, not oil, now drives the dollar, and it could widen toward two points by the end of 2027, per the Business Council of Alberta.</p>
+      <p class="fr"><b>CTV / BNN Bloomberg (centre).</b> The bank’s “clear consensus” to hike despite falling gas prices (headlines).</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Economy</span><span class="tag">Daily life</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>Central bank independence means unelected experts make choices that hit every mortgage and grocery bill. Critics on the right blame past deficits for inflation pressure; critics on the left say rate hikes punish borrowers for price shocks they didn’t cause. Both camps tend to agree the bank should stay free of political control.</div>
+      <p class="src">Sources: <a href="https://thehub.ca/2026/12/24/loonie-stuck-below-70-cents-us-as-canadian-u-s-rate-paths-diverge/">The Hub</a> · <a href="https://thehub.ca/2026/12/24/bank-of-canada-hiked-to-guard-against-lingering-costs-despite-oil-slide-summary-shows/">The Hub (summary)</a> (headline) · <a href="https://www.bnnbloomberg.ca/business/economics/2026/12/23/clear-consensus-for-december-rate-hike-despite-falling-gas-prices-bank-of-canada/">BNN Bloomberg</a> (headline)</p>
+    </div>
+  </article>
+
+  <div class="briefs">
+    <div><h3>Indian Act</h3><p>Indigenous Services Minister Mandy Gull-Masty reflected on a tough year and vowed to shift away from the Indian Act, the 1876 law that still governs much of First Nations life, CBC reports (headline). <a href="https://www.cbc.ca/news/politics/indigenous-services-minister-mandy-gull-masty-2026-9.7462982">CBC</a>.</p></div>
+    <div><h3>No deal under the tree</h3><p>A Toronto Star columnist argues Canadians should be thankful Santa didn’t bring Carney a trade deal with Trump (opinion, headline). <a href="https://www.thestar.com/opinion/star-columnists/santa-didn-t-bring-carney-a-trump-trade-deal-for-christmas-and-we-should-all-be-thankful/article_5e9befed-7554-42d4-bfff-5c700325cfbe.html">Toronto Star</a>.</p></div>
+    <div><h3>Gambling ads</h3><p>A Globe opinion piece says online gambling ads should be restricted like cigarette ads (headline). <a href="https://www.theglobeandmail.com/opinion/article-canada-should-treat-online-gambling-ads-like-cigarette-ads/">Globe and Mail</a>.</p></div>
+  </div>
+
+  <div class="sect"><h2>Ontario and Toronto</h2><span>Queen’s Park, city hall and the GTA</span></div>
+
+  <div class="briefs">
+    <div><h3>Holiday break</h3><p>The Ontario legislature and Toronto council are not sitting, and our searches found no new dated provincial or city political news for Boxing Day.</p></div>
+    <div><h3>Car tariff clock</h3><p>Trump’s threat of a 50% tariff on Canadian-built vehicles from January still hangs over the auto sector, Bloomberg Tax reports (headline; we could not confirm a date). Ontario builds most of Canada’s cars. <a href="https://news.bloombergtax.com/daily-tax-report/trumps-50-tariff-threat-on-canada-hangs-over-automotive-sector">Bloomberg Tax</a>.</p></div>
+    <div><h3>Your dollar</h3><p>Toronto shoppers heading south for Boxing Day deals will feel the sub-70-cent loonie: a $100 U.S. purchase costs about $144 Canadian before fees (see Canada).</p></div>
+  </div>
+
+  <div class="sect"><h2>United States</h2><span>Washington and the states</span></div>
+
+  <article class="story">
+    <div class="kicker"><span class="status">Developing</span><span class="util">White House · Congress</span></div>
+    <h3>Trump heads into 2027 weakened, with a Democratic Congress and his own party pushing back</h3>
+    <p class="deck">Republicans have broken with him on the Epstein files, an Nvidia scandal and Russia; the White House is preparing for oversight probes.</p>
+    <div class="copy">
+      <p><span class="lab">What happened</span>President Donald Trump enters next year “with his political standing weakened at home and abroad,” Bloomberg Government reported on Dec. 20. For the first time as president he will face a Congress fully controlled by Democrats, who take over on Jan. 3 after winning the November midterms. In the past week Republicans pushed back on several fronts: the release of files on Jeffrey Epstein, the late financier convicted of sex offences; what Bloomberg calls the Nvidia scandal over chip sales; and policy toward Russia. A White House official told Bloomberg the administration plans a “war footing” against expected Democratic investigations. Meanwhile, the annual defence bill failed this month, and Fox News explains why Congress can’t be recalled to pass it before January. <b>We saw only the opening of Bloomberg’s paywalled article.</b></p>
+      <h4>The background</h4>
+      <p>A “lame duck” is a leader whose power is fading, often late in a term or after losing allies. U.S. presidents are limited to two terms, and Trump’s second ends in January 2029. Congress has two chambers, the House and the Senate; whichever party holds them controls which bills get votes and which investigations proceed. A House majority can impeach, meaning formally charge, a president, though removal needs two-thirds of the Senate. The defence bill, known as the NDAA, sets Pentagon policy and had passed every year for 65 years until this month. The U.S. is also at war with Iran.</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>Bloomberg Government (centre, business).</b> A president losing his grip on institutions he spent two years bending to his will.</p>
+      <p class="fr"><b>Fox News (right).</b> Headlines cast Democrats as the aggressors: a House Democrat says Trump is luring his party into an impeachment fight, and a Democratic senator proposes Supreme Court term limits and an age cap of 75.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Policy</span><span class="tag">Foreign relations</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>Divided government is how the U.S. system checks power: oversight and the purse move to the opposition. Trump’s supporters see coming probes as partisan harassment; critics see overdue accountability. For Canada, a weaker president may be less able to deliver, or more tempted to act alone on tariffs.</div>
+      <p class="src">Sources: <a href="https://news.bgov.com/bloomberg-government-news/trump-enters-2027-as-a-lame-duck-with-his-own-party-pushing-back">Bloomberg Government</a> · <a href="https://www.foxnews.com/politics">Fox News politics</a> (headlines)</p>
+    </div>
+  </article>
+
+  <div class="briefs">
+    <div><h3>Supreme Court leak</h3><p>A judicial standoff over a probe into a Supreme Court leak raises questions about what court staff can tell the Justice Department, Fox reports (headline). <a href="https://www.foxnews.com/politics">Fox News</a>.</p></div>
+    <div><h3>Epstein files</h3><p>The Justice Department says Democratic Rep. Robert Garcia reviewed Epstein records twice in 11 months, disputing a claim he made, Fox reports (headline). <a href="https://www.foxnews.com/politics">Fox News</a>.</p></div>
+    <div><h3>Musk gift</h3><p>Some Democrats offered rare praise for Elon Musk’s Christmastime gift to children’s “Trump accounts,” the savings accounts created by this year’s tax law, Fox reports (headline). <a href="https://www.foxnews.com/politics">Fox News</a>.</p></div>
+  </div>
+
+  <div class="sect"><h2>World</h2><span>Geopolitics and what it means for Canada</span></div>
+
+  <article class="story">
+    <div class="kicker"><span class="status">Developing</span><span class="util">Cuba · Caribbean · U.S.</span></div>
+    <h3>Trinidad and Tobago pulls diplomats from Cuba amid fears of U.S. military action</h3>
+    <p class="deck">The move follows Cuba’s UN envoy saying the island is ready for a U.S. attack but prefers talks, as U.S. forces train near Guantanamo.</p>
+    <div class="copy">
+      <p><span class="lab">What happened</span>Trinidad and Tobago will recall its diplomatic staff from Havana over concern about possible U.S. military action against Cuba, CBS News reports. On Christmas Eve, Cuba’s ambassador to the United Nations said the country is prepared to face any military operation but prefers dialogue. U.S. forces have been training near the U.S. naval base at Guantanamo Bay, on Cuba’s southeast tip. Trump also mentioned Cuba in Christmas Eve remarks, Fox reports. <b>We saw no U.S. statement of intent to strike, and the details of the recall came from a short summary.</b></p>
+      <h4>The background</h4>
+      <p>Cuba, 150 kilometres from Florida, has been run by the Communist Party since Fidel Castro’s 1959 revolution, and the U.S. has kept a trade embargo on it since the early 1960s. Its economy is in deep crisis, with blackouts and shortages. Pulling diplomats is a signal that a government fears violence or disorder. Trinidad and Tobago is a Caribbean island nation of about 1.4 million people. Canada never broke relations with Cuba, has an embassy in Havana and is one of the island’s biggest sources of tourists; Ottawa usually urges travellers to check its advisories when tensions rise.</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>CBS News (centre-left).</b> Regional alarm: a neighbour taking precautions, and Havana’s preference for dialogue.</p>
+      <p class="fr"><b>Fox News (right).</b> Places Cuba alongside Iran in Trump’s holiday warnings (headline).</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Foreign relations</span><span class="tag">Daily life</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>Supporters of pressure on Havana point to a one-party state that jails dissidents; opponents warn that military action against a sovereign country without clear legal grounds undermines the rules that protect smaller nations. Canada has long chosen engagement with Cuba over isolation.</div>
+      <p class="src">Sources: <a href="https://www.cbsnews.com/news/trinidad-tobago-recalls-diplomats-cuba/">CBS News</a> · <a href="https://www.cbsnews.com/news/cuba-ready-to-face-any-military-threat-from-us-ambasador-says/">CBS News (Cuba envoy)</a></p>
+    </div>
+  </article>
+
+  <div class="briefs">
+    <div><h3>Iran</h3><p>CBS coverage of the U.S.-Iran war cites a Tehran security chief warning of “painful revenge” for assassinations (headline only). <a href="https://www.cbsnews.com/news/iran-iraq-tehran-security-chief-painful-revenge-hasty-assassinations/">CBS News</a>.</p></div>
+    <div><h3>Nigeria</h3><p>A stampede in Nigeria killed at least 19 people, CBS reports. <a href="https://www.cbsnews.com/world/">CBS News</a>.</p></div>
+  </div>
+
+  <div class="sect"><h2>Technology</h2><span>Tech, AI and the online world</span></div>
+
+  <article class="story">
+    <div class="kicker"><span class="status ok">Confirmed</span><span class="util">AI · Toronto · Jobs</span></div>
+    <h3>OpenAI plans a hiring push for a new Canadian office</h3>
+    <div class="copy">
+      <p><span class="lab">What happened</span>OpenAI, the company behind ChatGPT, plans to hire for a new office in Canada, Global News reported on Dec. 22; the story’s web address points to Toronto. <b>We saw only the headline and teaser, so the number of jobs and the timeline are not confirmed here.</b> It follows Toronto-founded Cohere completing a merger with a German firm this week to build “sovereign” AI capacity.</p>
+      <h4>The background</h4>
+      <p>Toronto and Montreal are major AI research hubs, built on university labs where many of the field’s pioneers trained. Ottawa has a minister for AI and has pushed for Canadian-owned computing power so sensitive data doesn’t depend on U.S. firms. A U.S. company opening here brings jobs but competes with local start-ups for talent. This newsletter is made with help from Claude, an AI model made by Anthropic, an OpenAI competitor.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Economy</span><span class="tag">Daily life</span></p>
+      <p class="src">Sources: <a href="https://globalnews.ca/news/12202576/openai-toronto-office-hiring-push/">Global News</a> (teaser)</p>
+    </div>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="status">Developing</span><span class="util">Chips · China</span></div>
+    <h3>Chinese firms bought about half a billion dollars of banned Nvidia chips, CBS finds</h3>
+    <div class="copy">
+      <p><span class="lab">What happened</span>A CBS News analysis of corporate filings found Chinese companies bought roughly half a billion dollars’ worth of Nvidia chips that U.S. rules bar from sale to China (Dec. 23). It comes as Trump says he will sign a bill, passed unanimously by Congress, tightening chip export controls, which Beijing has vowed to answer with “resolute countermeasures.” <b>This is a single-outlet analysis; we saw a summary only.</b></p>
+      <h4>The background</h4>
+      <p>Nvidia makes the processors that train most AI systems. Washington has limited their sale to China since 2022, but chips can be routed through third countries. China dominates processing of rare earths, minerals vital to electronics, and has hinted it could restrict them in response; Canada has deposits it pitches as an alternative.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Economy</span><span class="tag">Foreign relations</span></p>
+      <p class="src">Sources: <a href="https://www.cbsnews.com/news/china-pursuit-nvidia-chips-corporate-filings-reveal/">CBS News</a></p>
+    </div>
+  </article>
+
+  <div class="sub">Tech in 30 seconds</div>
+  <div class="briefs">
+    <div><h3>Blood services breach</h3><p>Canadian Blood Services reported a cybersecurity breach (Dec. 22). <a href="https://globalnews.ca/news/12203172/canadian-blood-services-cybersecurity-breach/">Global News</a>.</p></div>
+    <div><h3>Chatbots and elections</h3><p>AI chatbots are being blamed for false election information, Global reports (headline; date not shown). <a href="https://globalnews.ca/tech/">Global News</a>.</p></div>
+    <div><h3>King on technology</h3><p>King Charles, Canada’s head of state, spoke about technology and humanity in his Christmas message, CBS reports. <a href="https://www.cbsnews.com/world/">CBS News</a>.</p></div>
+  </div>
+
+  <div class="sect"><h2>Pop culture</h2><span>Sports, music and celebrity</span></div>
+  <div class="sub">Sports</div>
+  <article class="story">
+    <div class="kicker"><span class="status ok">Confirmed</span><span class="util">NHL · Oilers</span></div>
+    <h3>Connor McDavid announces he’s going to be a father</h3>
+    <div class="copy">
+      <p>The Edmonton Oilers captain, widely considered the NHL’s best player, announced he and his wife are expecting a child, Global reports (Dec. 22). For Toronto teams, our searches turned up no fresh, dated Leafs or Raptors results over the holiday, so <b>we are not guessing at scores</b>. <a href="https://globalnews.ca/news/12203520/nhl-star-connor-mcdavid-going-to-be-a-father/">Global News</a> · <a href="https://www.nhl.com/mapleleafs/">Maple Leafs</a></p>
+    </div>
+  </article>
+
+  <div class="sub">Music</div>
+  <div class="briefs">
+    <div><h3>Frankie Valli</h3><p>Tributes continue for the Four Seasons singer, who died at 92 (Dec. 21). <a href="https://globalnews.ca/news/12200948/frankie-valli-dead/">Global News</a>.</p></div>
+    <div><h3>50 Cent</h3><p>The rapper’s New York pardon for old drug convictions (Dec. 23) remains the week’s big music story. <a href="https://globalnews.ca/news/12204365/50-cent-receives-pardon-new-york-governor-drug-convictions/">Global News</a>.</p></div>
+    <div><h3>Thin day</h3><p>No new dated music news turned up for Boxing Day.</p></div>
+  </div>
+
+  <div class="sub">Celebrity</div>
+  <div class="briefs">
+    <div><h3>Bam Margera</h3><p>The former <i>Jackass</i> star was arrested for DUI in Florida (Dec. 23). <a href="https://globalnews.ca/news/12204168/bam-margera-arrested-dui-florida/">Global News</a>.</p></div>
+    <div><h3>Clint Eastwood</h3><p>Hollywood tributes continue after the actor and director’s death at 96 (Dec. 23). <a href="https://globalnews.ca/news/12204111/clint-eastwood-dead-hollywood-tributes/">Global News</a>.</p></div>
+    <div><h3>Pope Leo</h3><p>The pope used Christmas to speak on human dignity, CBS reports. <a href="https://www.cbsnews.com/world/">CBS News</a>.</p></div>
+  </div>
+
+  <div class="sect"><h2>In brief</h2><span>Also worth knowing</span></div>
+  <div class="briefs">
+    <div><h3>Blindspot: Finland missile</h3><p><span class="status">Blindspot</span> A likely Russian missile shot down over a NATO country led CBS and CBC, but we did not see it among the Fox politics headlines this morning.</p></div>
+    <div><h3>Christmas news dumps</h3><p>Journalist Dean Beeby notes Ottawa’s habit of posting bad-news reports over the holidays (Substack). <a href="https://deanbeeby.substack.com/p/how-to-bury-a-bad-news-report-post">Dean Beeby</a>.</p></div>
+    <div><h3>Presidential library</h3><p>A homeless encampment poses an unlikely hurdle for a planned presidential library, Fox reports (headline). <a href="https://www.foxnews.com/politics">Fox News</a>.</p></div>
+    <div><h3>Holiday note</h3><p>Many outlets are on reduced holiday schedules, so several items today rely on headlines; each says so.</p></div>
+  </div>
+
+  <p class="foot">The Morning Ledger is a personal, non-partisan briefing by Sebastian Gahan, compiled each morning from outlets across the spectrum. Labels: Confirmed (solid), Developing (outlined), Disputed (dashed). Where we saw only a headline or summary, the story says so. <a href="https://morning-ledger.sebastiangahan.workers.dev/">Website and archive</a>.</p>
+</div>
+
+</body></html>
