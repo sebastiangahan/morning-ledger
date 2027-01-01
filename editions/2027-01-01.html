@@ -1,0 +1,425 @@
+<title>The Morning Ledger</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- EDITORIAL RULES FOR EVERY EDITION
+     Reader: an educated person who does not follow politics. Say who each person is and which party they lead the
+     first time they appear, explain every institution or acronym in a clause, and give each story a "The background" paragraph.
+     Fact-first and non-partisan. Only attribute framing actually found in that outlet. Flag anything unverified.
+     Look: white page, black type, with small accents only: muted red (--red) for section rules and key figures, dark slate (--slate)
+     for labels, soft highlight (.mark) on key numbers. Numbers sit in black circles or ruled boxes. Justified newspaper columns.
+     SECTIONS: after World, add "Technology" (2 full stories in the usual format plus "Tech in 30 seconds" with 3 briefs; if covering
+     Anthropic, add the disclosure line that this newsletter is made with help from Claude) and "Pop culture" with sub-heads Sports
+     (one story, Toronto teams first, with a .score box if useful), Music (3 briefs) and Celebrity (3 briefs); then "In brief". Same
+     status labels and sourcing rules. Copy the markup and CSS of the most recent edition.
+     TECH AND POP CULTURE ARE REQUIRED EVERY DAY, never skipped. On top of the task's research cap, add these 3 calls to round 1:
+     WebSearch "technology AI news today Canada", WebSearch "Toronto Maple Leafs Raptors Blue Jays news today", and
+     WebSearch "music celebrity entertainment news today". Write Technology and Pop culture only from those results (keep briefs
+     short if facts are thin, and flag anything single-sourced).
+     PHOTOS (before publishing): git clone https://github.com/sebastiangahan/morning-ledger. Follow photos/STYLE.md exactly. Reuse
+     photos already in photos/credits.json. For new names (main person or place per story), append "Full Name | hint" to
+     photos/wanted.txt (hint must appear in the Wikidata description), commit and push, then poll git pull for up to 5 minutes
+     until photos/candidates/<slug>/ appears. Look at the candidate images, write the best as the third field
+     ("Name | hint | File:....jpg"), push, and wait for photos/<slug>.jpg to update. Embed each chosen photo as a data: URI JPEG
+     about 560px wide (quality ~72) in <figure class="pic"> as the first child of the story's .copy, with a one-line caption and
+     <span class="cr">Photo: author / licence</span> linking the Commons source. Two people: .pic.pair. Briefs: img.mug. No photo
+     if nothing meets the standard. Never use non-free or agency photos.
+     VLOG KIT (do this after publishing every edition): he records a 60 to 90 second Instagram news vlog from the edition.
+     Using only facts in today's edition, write /mnt/project-files/briefing/vlog/YYYY-MM-DD/kit.md, following the layout of the
+     most recent earlier kit.md in /mnt/project-files/briefing/vlog/ (read it once): a script of about 180 to 200 spoken words in
+     casual first person, a 5-second hook, the 3 stories most relevant to a young Toronto viewer (what happened, why you should
+     care, one neutral line on how each side sees it), and the close "Full breakdown, with how the left and right are covering it,
+     is in my daily briefing. Link in bio." On-screen cues in [brackets] with timestamps; then Wikimedia Commons search links
+     (https://commons.wikimedia.org/w/index.php?search=Name+Here) for each person or place named, a ready-to-paste caption with
+     5 to 6 hashtags, and a line telling him to double-check numbers. Also write subtitles.srt in the same folder.
+     Never put the script, caption or vlog kit in the email (subscribers may get it). Put the spoken script (no cues) and the
+     caption in the run's final message in Claude instead.
+     EMAIL: HTML, copying the layout of the latest /mnt/project-files/briefing/email/YYYY-MM-DD.html exactly (logo header, date
+     bar, italic 2-sentence intro, 7 to 8 stories each with a red section kicker, bold headline and a 3-sentence paragraph of
+     plain facts from the edition, black "Read the full edition" button, a red "Visit the website and archive" link to the README.md site address under it, footer). No numbered lists. Save today's copy there.
+     This EMAIL rule overrides the task's "plain body: the five scan lines" instruction. Send it with send_message htmlBody,
+     a one-line plain body with the link, and the logo as the first attachment: content = the exact text of
+     /mnt/project-files/briefing/logo/email-logo.b64, filename "ledger-logo.png", inline true, mimeType "image/png" (src="cid:att0").
+     FINAL MESSAGE: after the task's three lines, add "TODAY'S VLOG SCRIPT", the spoken script (no cues) and the caption.
+     BUILD NOTE: when copying the head, start at the "<title>" line and drop any lines above it.
+     PUBLIC SITE (after publishing): git clone --depth 1 https://github.com/sebastiangahan/morning-ledger, copy the new edition
+     file in as editions/YYYY-MM-DD.html, run python3 build.py once to check it builds, commit only editions/ with the message
+     "Edition YYYY-MM-DD", and git push origin main (retry up to 4 times on network errors). Cloudflare then publishes it at https://morning-ledger.sebastiangahan.workers.dev/.
+     If the push fails, say so in the final message. The email footer's "Website and archive" link uses the site address in README.md. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: a broadsheet in black and white with small accents: a muted red for section rules and key figures, dark slate for labels, and colour news photos sized like a printed paper. Masthead, a boxed figures strip, a front page with the lead story beside a
+   rail (scan + watch list), then section pages whose stories run in justified columns with column rules. Single light look by choice. */
+:root{
+  --paper:#ffffff; --ink:#000000; --ink-2:#444444; --hair:#bdbdbd; --tint:#f3f3f3; --red:#a8141f; --slate:#2e3236; --hl:#ebe5e3;
+  --f-mast:"Bodoni Moda","Playfair Display","Times New Roman",serif;
+  --f-head:"Playfair Display",Georgia,"Times New Roman",serif;
+  --f-body:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-util:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  color-scheme:light;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17.5px;line-height:1.46}
+.page{max-width:1140px;margin:0 auto;padding-block:18px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit;text-decoration-color:var(--hair);text-underline-offset:2px}
+a:hover{text-decoration-color:var(--ink)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+.util{font-family:var(--f-util);text-transform:uppercase;letter-spacing:.09em;font-size:12px;font-weight:600}
+
+/* masthead */
+.ears{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink-2)}
+.mast{text-align:center;font-family:var(--f-mast);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;
+  font-size:clamp(34px,8.4vw,88px);line-height:1;padding:10px 0 12px}
+.dateline{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0}
+
+/* figures strip */
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:14px 0;border-bottom:1px solid var(--ink)}
+.num{border:2px solid var(--ink);padding:8px 10px;min-width:0}
+.num b{display:block;font-family:var(--f-head);font-weight:800;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.1}
+.num small{display:block;font-family:var(--f-util);font-size:13px;line-height:1.25;margin-top:3px;color:var(--ink-2)}
+
+/* section header */
+.sect{display:flex;align-items:center;gap:12px;margin-top:30px;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0}
+.sect h2{font-family:var(--f-util);text-transform:uppercase;letter-spacing:.16em;font-size:15px;font-weight:700}
+.sect span{color:var(--ink-2);font-size:14px;font-style:italic}
+
+/* front page */
+.front{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;padding-top:18px}
+.front>*{min-width:0}
+.rail{border-left:1px solid var(--ink);padding-left:22px;display:grid;gap:22px;align-content:start}
+.rail h2{font-family:var(--f-head);font-weight:800;font-size:23px;line-height:1.1;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+.scan{list-style:none;padding:0;counter-reset:s;display:grid;gap:12px;font-size:16px;line-height:1.38}
+.scan li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px}
+.scan li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);
+  font-family:var(--f-util);font-weight:700;font-size:15px;display:grid;place-items:center;margin-top:1px}
+.watch{display:grid;gap:9px;font-size:15.5px;line-height:1.35}
+.watch div{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:start}
+.watch b{font-family:var(--f-util);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1.5px solid var(--ink);padding:2px 4px;text-align:center}
+
+/* story */
+.story{padding:18px 0 20px;border-bottom:1px solid var(--ink)}
+.front .story{padding-top:0;border-bottom:0}
+.kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.status{font-family:var(--f-util);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;border:1.5px solid var(--ink);padding:1px 6px;white-space:nowrap}
+.status.ok{background:var(--ink);color:var(--paper)}
+.status.disp{border-style:dashed}
+.story h3{font-family:var(--f-head);font-weight:800;font-size:clamp(24px,3.1vw,33px);line-height:1.1;text-wrap:balance;max-width:26em}
+.lead h3{font-size:clamp(30px,4.6vw,48px)}
+.deck{font-style:italic;color:var(--ink-2);font-size:19px;line-height:1.35;margin-top:8px;max-width:60ch}
+.copy{margin-top:14px;column-width:255px;column-gap:26px;column-rule:1px solid var(--hair);text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.lead .copy{column-width:300px}
+.copy p{margin:0 0 .75em}
+.lab{font-family:var(--f-util);text-transform:uppercase;letter-spacing:.07em;font-size:12.5px;font-weight:700;margin-right:6px}
+.lab::after{content:" ▪"}
+.copy h4{font-family:var(--f-util);text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;font-weight:700;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:3px 0;margin:.4em 0 .6em;text-align:left;break-after:avoid}
+.copy p.fr{break-inside:avoid}
+.copy p.fr b{font-family:var(--f-util);font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.tag{font-family:var(--f-util);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);padding:0 5px;margin-right:6px;white-space:nowrap}
+.lens{border:2px solid var(--ink);background:var(--tint);padding:9px 11px;margin:0 0 .75em;break-inside:avoid;font-size:16px;line-height:1.4;text-align:left;hyphens:manual}
+.lens .lab{display:block;margin-bottom:3px}
+.lens .lab::after{content:""}
+.src{font-family:var(--f-util);font-size:13px;color:var(--ink-2);font-weight:500;text-align:left;hyphens:manual;break-inside:avoid}
+
+/* briefs */
+.briefs{column-width:255px;column-gap:26px;column-rule:1px solid var(--hair);padding-top:16px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.briefs div{break-inside:avoid;margin-bottom:16px}
+.briefs h3{font-family:var(--f-head);font-weight:800;font-size:19px;line-height:1.18;margin-bottom:4px;text-align:left}
+.foot{margin-top:26px;border-top:4px solid var(--ink);padding-top:10px;color:var(--ink-2);font-size:14.5px;max-width:84ch}
+
+/* accents */
+.sect{border-top-color:var(--red)}
+.sect h2{color:var(--red)}
+.status.ok{background:var(--slate);border-color:var(--slate)}
+.mark{background:linear-gradient(transparent 58%,var(--hl) 58%);font-weight:600}
+.redword{color:var(--red);font-weight:600}
+.lens{border-color:var(--slate)}
+.disc{break-inside:avoid;font-size:14.5px;font-style:italic;color:var(--ink-2);border-left:3px solid var(--red);padding-left:10px;margin:0 0 .75em;text-align:left}
+.sub{font-family:var(--f-util);text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:700;color:var(--slate);border-bottom:2px solid var(--slate);padding:16px 0 4px}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0;max-width:560px}
+.score div{border:2px solid var(--slate);padding:6px 8px}
+.score b{display:block;font-family:var(--f-head);font-size:24px;font-weight:800;line-height:1.1}
+.score small{font-family:var(--f-util);font-size:12px;color:var(--ink-2);display:block;line-height:1.25}
+
+/* photos: one column wide, at the top of the story's first column, like a printed paper */
+.pic{margin:2px 0 12px;min-width:0;break-inside:avoid}
+.pic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;max-width:100%;background:var(--tint)}
+.pic.pair .duo{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pic.pair img{aspect-ratio:4/5}
+.pic figcaption{font-size:13.5px;line-height:1.3;padding-top:5px;border-bottom:1px solid var(--hair);padding-bottom:6px;color:var(--ink);text-align:left;hyphens:manual}
+.pic .cr{display:block;font-family:var(--f-util);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);margin-top:2px}
+.pic .cr a{text-decoration:none}
+.briefs .mug{float:left;width:74px;height:92px;object-fit:cover;margin:3px 10px 4px 0;border:1px solid var(--hair)}
+@media (max-width:640px){
+  .pic img{aspect-ratio:16/9}
+  .pic.pair img{aspect-ratio:1/1}
+}
+@media (max-width:900px){
+  .nums{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .front{grid-template-columns:1fr}
+  .rail{border-left:0;padding-left:0;border-top:1px solid var(--ink);padding-top:18px}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .copy,.briefs{text-align:left}
+}
+</style>
+<div class="page" lang="en">
+  <div class="ears util"><span>No. 52</span><span>About a 12-minute read</span></div>
+  <div class="mast">The Morning Ledger</div>
+  <div class="dateline util"><span>Friday, January 1, 2027</span><span>Toronto · Ontario · Canada · U.S. · World</span></div>
+
+  <div class="nums">
+    <div class="num"><b>35%</b><small>New U.S. tariff on Canadian cars and parts, up from 25% (not the threatened 50%)</small></div>
+    <div class="num"><b>15%</b><small>U.S. tariff on refined copper from today, doubling to 30% in 2028</small></div>
+    <div class="num"><b>99%</b><small>Share of Canada’s refined copper exports that went to the U.S. in 2024</small></div>
+    <div class="num"><b>C$56B</b><small>U.S. surplus with Canada in manufactured goods, per Carney</small></div>
+    <div class="num"><b>43–36</b><small>Liberals over Conservatives in Abacus’s Dec. 10–15 poll</small></div>
+    <div class="num"><b>Jan 3</b><small>New, Democratic-controlled Congress takes office</small></div>
+  </div>
+
+  <div class="front">
+    <article class="story lead">
+      <div class="kicker"><span class="status ok">Confirmed</span><span class="util">Lead story · Trade · Autos</span></div>
+      <h3>Trump raises the tariff on Canadian cars to 35%, stopping short of 50%; Carney calls it “entirely unjustified”</h3>
+      <p class="deck">The new rate starts within a week of an official notice that had not yet been published. Ford wants Canada to match it; Poilievre wants the industrial carbon tax scrapped.</p>
+      <div class="copy">
+      <p><span class="lab">What happened</span>U.S. President Donald Trump signed an executive order on Thursday raising the tariff on Canadian passenger vehicles and auto parts to <span class="mark">35%</span>, up from 25%, the Canadian Press reported. The White House did not say exactly when: the rate applies within one week of a notice in the Federal Register (the U.S. government’s official daily journal), which had not been published. The White House says the move answers Canadian actions that “undermine the national security of the American automotive industry,” and spokesperson Matthew Middleton said Canada had been offered the “most generous trade deal.” Prime Minister Mark Carney called the tariffs “entirely unjustified,” said Canada does not run the US$90-billion surplus Trump cites, and said the U.S. instead has a C$56-billion surplus with Canada in manufactured goods. Ottawa is “carefully reviewing” the order.</p>
+      <h4>The background</h4>
+      <p>In August, after Carney pulled Canada’s negotiators from talks, Trump threatened to raise car and steel tariffs to 50% on Jan. 1. He had already used an old law, Section 338 of the 1930 Tariff Act, to put 50% duties on many Canadian goods and ban some imports such as motorcycles, some alcohol and dairy, CP reports. The U.S. Supreme Court struck down Trump’s emergency-powers tariffs in February, which is why he turned to laws like this one and to “national security” tariffs. The U.S. also chose not to renew CUSMA, the North American free trade deal, in July. Ontario builds most of Canada’s cars, so autos are the province’s biggest exposure. A 35% rate is painful but lower than the 50% industry had feared.</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>Canadian Press (wire, centre).</b> A straight escalation story, pairing Carney’s rebuttal of Trump’s numbers with the White House’s “generous deal” line.</p>
+      <p class="fr"><b>Conservative Leader Pierre Poilievre.</b> Uses the moment to call on Ottawa to scrap the industrial carbon tax, the price large emitters pay on pollution, to cut costs for Canadian industry.</p>
+      <p class="fr"><b>Business voices.</b> Beth Burke of the Canadian American Business Council urged both leaders back to the table. We did not see U.S. right-leaning commentary on the order itself.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Economy</span><span class="tag">Daily life</span><span class="tag">Foreign relations</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>Trump’s tariffs rest on a president’s power to act alone in the name of “national security,” a power critics say Congress, which the U.S. Constitution gives authority over taxes and trade, has let slip. The response splits Canadians too: economic nationalists want to hit back dollar for dollar; free-traders warn that retaliation mostly raises prices at home.</div>
+      <p class="src">Sources: <a href="https://nationalnewswatch.com/2026/12/31/trump-to-hit-canada-with-35-per-cent-tariff-on-passenger-vehicles-auto-parts">Canadian Press</a> · <a href="https://nationalnewswatch.com/2027/01/01/duck-and-hide-canada-could-be-pulled-into-washingtons-power-struggle-in-2027">Canadian Press (background)</a></p>
+      </div>
+    </article>
+
+    <aside class="rail">
+      <div>
+        <h2>The 60-second scan</h2>
+        <ol class="scan">
+          <li><span><b>Autos.</b> Trump raises the car tariff to 35%, not 50%; Carney calls it “unjustified.”</span></li>
+          <li><span><b>Copper.</b> A 15% U.S. tariff on refined copper starts today, hitting Quebec smelters.</span></li>
+          <li><span><b>Ontario.</b> Ford says Canada “needs to fight back” with a matching 35% tariff.</span></li>
+          <li><span><b>Washington.</b> Democrats take Congress Saturday, with ending the Canada trade war high on their list.</span></li>
+          <li><span><b>Cuba.</b> Rubio kept a back channel to the Castro family open; the Pope urges talks.</span></li>
+        </ol>
+      </div>
+      <div>
+        <h2>Watch list</h2>
+        <div class="watch">
+          <div><b>Jan 1</b><span>15% U.S. copper tariff in force.</span></div>
+          <div><b>Jan 2</b><span>Ukraine’s New Year truce due to end.</span></div>
+          <div><b>Jan 3</b><span>Democrats take control of Congress; war powers vote expected.</span></div>
+          <div><b>~Jan 8</b><span>35% car tariff applies within a week of its official notice.</span></div>
+          <div><b>Jan 12</b><span>Hegseth before senators on the Iran war.</span></div>
+        </div>
+      </div>
+      <div>
+        <h2>Since yesterday</h2>
+        <div class="watch">
+          <div><b>Autos</b><span>The Jan. 1 threat became 35%, not 50% (lead).</span></div>
+          <div><b>Cuba</b><span>Rubio spoke with Raúl Castro’s grandson after the strikes (World).</span></div>
+          <div><b>Ukraine</b><span>The second truce began with a prisoner swap.</span></div>
+          <div><b>Iran</b><span>Trump met his security team at Mar-a-Lago on a next step.</span></div>
+          <div><b>Polls</b><span>More detail from Abacus on Carney’s loose coalition (Canada).</span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="sect"><h2>Canada</h2><span>Federal politics and the economy</span></div>
+
+  <article class="story">
+    <div class="kicker"><span class="status ok">Confirmed</span><span class="util">Trade · Mining · Quebec</span></div>
+    <h3>A new 15% U.S. tariff on refined copper starts today, and Canada is not exempt</h3>
+    <p class="deck">Canada sent more than 99% of its refined copper to the U.S.; the rate doubles to 30% a year from now.</p>
+    <div class="copy">
+      <p><span class="lab">What happened</span>Trump signed a proclamation on Wednesday putting a <span class="mark">15% tariff</span> on imported refined copper from Jan. 1, rising to 30% on Jan. 1, 2028, the Canadian Press reported. The White House says the aim is to build up U.S. copper refining, calling the metal essential to the military and the power grid. New York copper futures jumped as much as 19% Thursday before settling about 10% higher, near US$6.03 a pound. Canada exported about US$2.1 billion of refined copper and alloys to the U.S. in 2025. American manufacturers may get refunds if they use Canadian copper in products they export. A spokesperson for Trade Minister Dominic LeBlanc said Canada “will continue to engage constructively” in talks.</p>
+      <h4>The background</h4>
+      <p>Refined copper is the nearly pure metal, in sheets called cathodes, that goes into wiring, motors and electronics. In July 2025 Trump put 50% duties on some copper products but spared refined copper; now that gap is closed. Canada was the second-biggest U.S. supplier of copper cathodes in 2025, after Chile, according to the World Bank, and imports met about 57% of U.S. needs. The Swiss-based commodity giant Glencore runs Canada’s key facilities: the Horne smelter in Rouyn-Noranda and the Canadian Copper Refinery in Montreal East, both in Quebec.</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>Canadian Press (wire, centre).</b> Frames it as a blow to Quebec, overshadowed by the auto news.</p>
+      <p class="fr"><b>Mining Association of Canada (industry).</b> CEO Ben Chalmers says the cost will fall on American businesses, and that it is “especially concerning for Quebec.”</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Economy</span><span class="tag">Foreign relations</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>“Reshoring” critical minerals is popular across U.S. parties: the left talks about supply chains for clean energy, the right about national security. The open question is whether tariffs build new refineries or simply raise prices for the U.S. firms that use copper.</div>
+      <p class="src">Sources: <a href="https://nationalnewswatch.com/2026/12/31/trump-imposes-new-15-per-cent-tariff-on-refined-copper-imports-starting-jan-1">Canadian Press</a></p>
+    </div>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="status ok">Confirmed</span><span class="util">Polling · Liberals · Conservatives</span></div>
+    <h3>Carney’s Liberals lead by seven, but only a third of their voters are firmly attached, Abacus finds</h3>
+    <p class="deck">The Liberals are the only party drawing real support from left, centre and right; if voters sorted by ideology, the Conservatives would lead.</p>
+    <div class="copy">
+      <p><span class="lab">What happened</span>Abacus Data’s survey of 2,800 adults, taken Dec. 10 to 15, puts the Liberals at <span class="mark">43%</span>, the Conservatives at 36% and the NDP at 10%, with a margin of error of about 1.9 points. Only 33% of Liberal voters are “anchored” to the party, compared with 63% of Conservatives. On a 0-to-10 left-right scale, the median Liberal voter sits at 5.0, exactly where the median Canadian sits; the median Conservative is at 7.0 and the median New Democrat at 3.0. In a simulation where everyone votes for the party closest to their own views, Abacus has the Conservatives at 39%, Liberals 30% and NDP 19%, with about three-quarters of the Liberal loss going to the NDP.</p>
+      <h4>The background</h4>
+      <p>Abacus is an Ottawa-based polling firm; this was an online panel survey weighted to census data, so the margin of error is a guide, not a strict measure. Carney, a former Bank of Canada governor, won the Liberal leadership and a national election in 2025 partly by attracting voters who had backed other parties, especially NDP supporters worried about Trump. This year-end analysis, by Abacus CEO David Coletto, argues much of that support is “borrowed.”</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>Abacus (pollster).</b> “The Liberal Party is the only one that currently draws substantial support from all three ideological blocs.” It says the NDP’s problem is not a shortage of like-minded voters.</p>
+      <p class="fr">Yesterday the Toronto Star described Poilievre’s year as having “gone sideways” (headline only); we saw no right-leaning take on this poll.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Policy</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>A “big tent” party can win by governing from the middle, but loosely held voters can drift fast. It also raises a fair question about Canada’s first-past-the-post system, where a party’s share of seats can swing far more than its share of votes.</div>
+      <p class="src">Sources: <a href="https://abacusdata.ca/borrowed-support-how-mark-carney-built-a-coalition-across-the-political-spectrum-and-why-much-of-it-remains-loosely-held/">Abacus Data</a></p>
+    </div>
+  </article>
+
+  <div class="briefs">
+    <div><h3>Parks Canada jobs</h3><p>Parks Canada now plans to spare 800 jobs after a funding boost (CP, headline). <a href="https://nationalnewswatch.com/2026/12/31/parks-canada-now-plans-to-spare-800-jobs-after-funding-boost">National Newswatch</a>.</p></div>
+    <div><h3>NDP and Greens</h3><p>NDP Leader Avi Lewis faces a test over a proposed pact with the Greens, the Star reports (headline). <a href="https://www.thestar.com/politics/federal/why-ndp-leader-avi-lewis-faces-a-test-over-a-proposed-pact-with-the-greens/article_2d664263-d03d-4580-ac45-ea6d741546d9.html">Toronto Star</a>.</p></div>
+    <div><h3>Sanctions bill</h3><p>Conservative MP James Bezan’s Bill C-219 would toughen sanctions on human-rights abusers (CP, headline). <a href="https://nationalnewswatch.com/2026/12/29/conservative-mps-bill-strengthens-canadas-sanctions-on-those-abusing-human-rights">National Newswatch</a>.</p></div>
+  </div>
+
+  <div class="sect"><h2>Ontario and Toronto</h2><span>Queen’s Park, city hall and the GTA</span></div>
+
+  <article class="story">
+    <div class="kicker"><span class="status">Developing</span><span class="util">Queen’s Park · Autos · Retaliation</span></div>
+    <h3>Ford says Canada “needs to fight back” with a matching 35% tariff on American vehicles</h3>
+    <p class="deck">Ottawa is “reviewing”; Ontario’s premier wants dollar-for-dollar retaliation as the province’s car plants brace.</p>
+    <div class="copy">
+      <p><span class="lab">What happened</span>Ontario Premier Doug Ford responded to Thursday’s order by saying <span class="mark">“Canada needs to fight back,”</span> CTV News reported, and CP reports he urged Ottawa to put a matching 35% tariff on U.S. vehicles. <b>We saw only CTV’s headline and summary, not Ford’s full remarks.</b> The federal government has not announced any counter-measures. An auto-industry leader told iPolitics on Wednesday that Canada and the U.S. remained in “intensive talks” on a new deal (headline; the article was blocked to us).</p>
+      <h4>The background</h4>
+      <p>Ford leads Ontario’s Progressive Conservative government and has been one of the loudest Canadian voices against Trump’s tariffs. Ontario is home to assembly plants for Stellantis, Ford, GM, Honda and Toyota, plus hundreds of parts makers, many in Windsor, Oshawa, Brampton and Alliston. Parts often cross the border several times before a car is finished, so tariffs stack up. Ottawa, not the province, sets tariffs; Canada has used counter-tariffs before and dropped many of them in 2025 to help talks. Queen’s Park and Toronto council remain on holiday break.</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>CTV News (centre).</b> Leads with Ford’s call to “fight back.”</p>
+      <p class="fr"><b>Carleton University’s Fen Hampson, quoted by CP.</b> Advises Ottawa to “duck and hide, go below the radar screen” while Washington fights itself, the opposite instinct to Ford’s.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Economy</span><span class="tag">Daily life</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>Premiers often speak for their province’s workers more bluntly than a prime minister can, because they carry no responsibility for national foreign policy. That tension, between regional voices and a single federal negotiating position, is built into Canadian federalism.</div>
+      <p class="src">Sources: <a href="https://www.ctvnews.ca/toronto/politics/queens-park/article/canada-needs-to-fight-back-doug-ford-responds-to-us-raising-tariff-on-canadian-passenger-vehicles/">CTV News</a> (summary) · <a href="https://nationalnewswatch.com/2026/12/31/trump-to-hit-canada-with-35-per-cent-tariff-on-passenger-vehicles-auto-parts">Canadian Press</a> · <a href="https://www.ipolitics.ca/2026/12/31/auto-industry-leader-says-canada-and-u-s-remain-in-intensive-talks-on-new-deal-as-jan-1-deadline-looms/">iPolitics</a> (headline)</p>
+    </div>
+  </article>
+
+  <div class="briefs">
+    <div><h3>Holiday break</h3><p>Our searches found no new dated Queen’s Park or Toronto city hall news; both return in the new year.</p></div>
+    <div><h3>New Year’s Day</h3><p>Holiday TTC schedules and city closures today; check notices before you head out.</p></div>
+  </div>
+
+  <div class="sect"><h2>United States</h2><span>Washington and the states</span></div>
+
+  <article class="story">
+    <div class="kicker"><span class="status">Developing</span><span class="util">Congress · Tariffs · Canada</span></div>
+    <h3>A Democratic Congress arrives Saturday vowing to end the Canada trade war, but a veto stands in the way</h3>
+    <p class="deck">Experts warn Canada could get caught in a power struggle between a lame-duck president and a hostile Congress.</p>
+    <div class="copy">
+      <p><span class="lab">What happened</span>Democrats take control of both chambers of Congress on Jan. 3 after sweeping midterm wins that the Canadian Press describes as a rebuke of Trump’s policies, including tariffs on Canada. Ending the trade war with Canada is a top Democratic priority once Congress reclaims its say over tariffs and taxes. <b>It is unclear whether they have the two-thirds majorities needed to override a presidential veto.</b> “It will not be smooth sailing,” said Western University’s Lebo. Canada’s trade negotiator, Janice Charette, says any deal will involve some tariffs, and Ottawa wants an interim “trade truce.”</p>
+      <h4>The background</h4>
+      <p>A “lame duck” is a leader serving out a final term with fading clout; Trump cannot run again in 2028. Under the U.S. Constitution, Congress controls taxes and trade, but over decades it delegated broad tariff powers to presidents. Congress can pass a law to cancel tariffs, but the president can veto it, and overriding a veto needs two-thirds of both the House and Senate. Fox News reports Democratic strategist James Carville is urging Democrats to impeach Trump “pronto” (opinion).</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>Canadian Press (wire, centre).</b> A risk story for Canada: being a target in Washington’s internal fight.</p>
+      <p class="fr"><b>Fox News (right).</b> Highlights Democrats’ push for impeachment and internal 2028 fights, such as the DNC’s pick for debate organizer.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Economy</span><span class="tag">Foreign relations</span><span class="tag">Policy</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>Divided government is the U.S. system’s built-in brake. Supporters see checks and balances working; critics see gridlock. Either way, the fight over who controls tariffs is a fight over how much power one person should hold.</div>
+      <p class="src">Sources: <a href="https://nationalnewswatch.com/2027/01/01/duck-and-hide-canada-could-be-pulled-into-washingtons-power-struggle-in-2027">Canadian Press</a> · <a href="https://www.foxnews.com/politics">Fox News</a></p>
+    </div>
+  </article>
+
+  <div class="briefs">
+    <div><h3>Iran next step</h3><p>Trump convened Cabinet members at Mar-a-Lago to weigh a next move on Iran, Fox News reports; no decision was announced. <a href="https://www.foxnews.com/politics">Fox News</a>.</p></div>
+    <div><h3>Haley breaks ranks</h3><p>Former UN ambassador Nikki Haley called the Cuba strikes unnecessary and urged sanctions on Russia instead (Fox). <a href="https://www.foxnews.com/politics">Fox News</a>.</p></div>
+  </div>
+
+  <div class="sect"><h2>World</h2><span>Geopolitics and what it means for Canada</span></div>
+
+  <article class="story">
+    <div class="kicker"><span class="status disp">Disputed</span><span class="util">Cuba · United States · Diplomacy</span></div>
+    <h3>Rubio kept a back channel to the Castro family open after the Havana strikes, as the Pope and UN chief press for restraint</h3>
+    <p class="deck">Washington says Cuba’s drones were a threat; Havana calls that claim a pretext.</p>
+    <div class="copy">
+      <p><span class="lab">What happened</span>U.S. Secretary of State Marco Rubio spoke with Raúl Guillermo Rodríguez Castro, grandson of former Cuban leader Raúl Castro, who handles the family’s contacts with Washington, CBS News reported. Fox News reports Rubio told him the U.S. will strike again unless the government cooperates; <b>we saw that detail in one outlet only.</b> Pope Leo XIV urged Cuba and the U.S. to talk, saying Cubans’ welfare should guide decisions. UN Secretary-General António Guterres condemned the strikes; U.S. Ambassador Mike Waltz defended them. Cuban President Miguel Díaz-Canel dismissed Trump’s claims about Cuban drones and said the strikes had fuelled anti-imperialist feeling.</p>
+      <h4>The background</h4>
+      <p>The U.S. struck a naval shipyard in Havana on Dec. 28, and Cuba cut diplomatic ties the same day. The Castro family has dominated Cuba’s communist government since the 1959 revolution. The U.S. gave several reasons for the strikes, from drones to the Monroe Doctrine, the 200-year-old idea that the Americas are Washington’s sphere. Canada, which has never broken ties with Havana, has urged diplomacy; Foreign Minister Anita Anand pressed Rubio on Wednesday.</p>
+      <h4>How it is being framed</h4>
+      <p class="fr"><b>Fox News (right).</b> Experts warn Cuba’s drones could threaten U.S. forces even if they cannot reach Florida, and that Iran could use Cuba as a “launchpad.”</p>
+      <p class="fr"><b>CBS News (centre-left).</b> Focuses on the diplomacy: the Rubio call and the Pope’s appeal.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Foreign relations</span><span class="tag">Daily life</span></p>
+      <div class="lens"><span class="lab">Democracy and ideology lens</span>Is pressure, even force, a legitimate way to push an authoritarian regime toward change, or does it break the rules that protect smaller countries? North Korea’s Kim Jong Un is already citing the strikes as proof that only nuclear states are safe from Washington, Fox reports.</div>
+      <p class="src">Sources: <a href="https://www.cbsnews.com/news/rubio-raul-guillermo-rodriguez-castro-call/">CBS News</a> · <a href="https://www.cbsnews.com/news/pope-leo-cuba-u-s-talks/">CBS News</a> · <a href="https://www.foxnews.com/politics">Fox News</a></p>
+    </div>
+  </article>
+
+  <div class="briefs">
+    <div><h3>Ukraine</h3><p>A second short New Year truce took effect with another large prisoner exchange, about 1,400 prisoners in all, after strikes on power and water. <a href="https://www.cbsnews.com/news/ukraine-russia-war-ceasefire-new-year-prisoner-exchange/">CBS News</a>.</p></div>
+    <div><h3>Kashmir avalanche</h3><p>At least 65 people died when an avalanche buried a village in Indian-administered Kashmir; rescuers are still searching. <a href="https://www.cbsnews.com/news/india-avalanche-himalayas-kashmir-gurez-deaths-rescue-operation/">CBS News</a>.</p></div>
+    <div><h3>Ecuador crash</h3><p>A military plane left the runway and hit a business area, killing two airmen. <a href="https://www.cbsnews.com/news/ecuador-military-plane-crash-building-deaths/">CBS News</a>.</p></div>
+  </div>
+
+  <div class="sect"><h2>Technology</h2><span>Tech, AI and the online world</span></div>
+
+  <article class="story">
+    <div class="kicker"><span class="status disp">Disputed</span><span class="util">Drones · Defence</span></div>
+    <h3>Cheap drones are now a reason for war: the fight over whether Cuba’s fleet was a real threat</h3>
+    <div class="copy">
+      <p><span class="lab">What happened</span>The Trump administration has pointed to Cuban military drones as one justification for the strikes. Experts quoted by Fox News say the drones could endanger U.S. forces in the region even if they cannot reach Florida; CBS reported on U.S. strikes on Cuban drones and the capabilities destroyed. Díaz-Canel rejects the drone rationale, and Waltz called the idea that the drones were purely defensive “laughable.” <b>No independent assessment of Cuba’s drone fleet was in what we saw.</b></p>
+      <h4>The background</h4>
+      <p>Small, cheap drones, used heavily in Ukraine, let poorer militaries threaten ships and bases that once felt safe. That makes them a new argument in debates about “pre-emptive” force.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Foreign relations</span></p>
+      <p class="src">Sources: <a href="https://www.foxnews.com/politics">Fox News</a> · <a href="https://www.cbsnews.com/news/cuba-drone-strike-weapons-destroyed-abilities/">CBS News</a> (teaser)</p>
+    </div>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="status">Developing</span><span class="util">AI chips · Export rules</span></div>
+    <h3>A U.S. law requiring location checks on exported AI chips is due to take effect today</h3>
+    <div class="copy">
+      <p><span class="lab">What happened</span>As CBS reported earlier this week, a new U.S. rule requiring location checks on exported advanced AI chips takes effect Jan. 1, aimed at stopping chips being smuggled to China. <b>We did not see fresh reporting today confirming it is in force.</b></p>
+      <h4>The background</h4>
+      <p>Advanced chips, mostly designed by Nvidia, power AI systems; Washington restricts their sale to China, and smuggling cases through hubs like Singapore have followed. Canadian data centres buy the same chips, so stricter tracking may add paperwork here.</p>
+      <h4>Why it matters to you</h4>
+      <p><span class="tag">Economy</span><span class="tag">Policy</span></p>
+      <p class="src">Sources: <a href="https://www.cbsnews.com/news/singapore-megapseed-nvidia-charged-ai-chips/">CBS News</a></p>
+    </div>
+  </article>
+
+  <div class="sub">Tech in 30 seconds</div>
+  <div class="briefs">
+    <div><h3>Time-travel flights</h3><p>About 37 flights leave in 2027 and land in 2026, thanks to the International Date Line. <a href="https://www.cbsnews.com/news/flights-taking-off-2027-landing-2026-literally-travel-back-in-time/">CBS News</a>.</p></div>
+    <div><h3>What Canada searched</h3><p>Bruce Anderson looks at what Canadians searched for in 2026 as a guide to public attention (headline). <a href="https://bruce728.substack.com/p/share-of-curiousity-helps-shed-light">spark*insights</a>.</p></div>
+    <div><h3>Thin day</h3><p>Our tech searches returned no newly dated Canadian stories; we are not repeating old items.</p></div>
+  </div>
+
+  <div class="sect"><h2>Pop culture</h2><span>Sports, music and celebrity</span></div>
+  <div class="sub">Sports</div>
+  <article class="story">
+    <div class="kicker"><span class="status">Developing</span><span class="util">Toronto teams</span></div>
+    <h3>No fresh Toronto results in our searches</h3>
+    <div class="copy">
+      <p>Searches for the Leafs, Raptors and Blue Jays again returned only old items, so <b>we are not guessing at scores</b>. Elsewhere, Brazilian club Santos’s goalkeeper Diogenes Vinicius was killed in a boating accident with his mother and infant son (CBS, Dec. 30). Check the teams: <a href="https://www.nhl.com/mapleleafs/">Maple Leafs</a> · <a href="https://www.nba.com/raptors/">Raptors</a> · <a href="https://www.mlb.com/bluejays">Blue Jays</a> · <a href="https://www.cbsnews.com/news/diogenes-vinicius-dies-brazil-goalkeeper-killed-boating-accident-baby-mom/">CBS News</a></p>
+    </div>
+  </article>
+
+  <div class="sub">Music</div>
+  <div class="briefs">
+    <div><h3>50 Cent pardoned</h3><p>In case you missed it: New York’s governor pardoned the rapper for past drug convictions (Dec. 23). <a href="https://globalnews.ca/news/12204365/50-cent-receives-pardon-new-york-governor-drug-convictions/">Global News</a>.</p></div>
+    <div><h3>Frankie Valli</h3><p>The Four Seasons singer died, Global News reported Dec. 21. <a href="https://globalnews.ca/news/12200948/frankie-valli-dead/">Global News</a>.</p></div>
+    <div><h3>Holiday lull</h3><p>Nothing newer was dated in our music results.</p></div>
+  </div>
+
+  <div class="sub">Celebrity</div>
+  <div class="briefs">
+    <div><h3>New Year worldwide</h3><p>Auckland, Sydney and a heavily secured Times Square rang in 2027 (CBS photos). <a href="https://www.cbsnews.com/news/new-years-eve-2027-world-celebrations-photos/">CBS News</a>.</p></div>
+    <div><h3>Clint Eastwood</h3><p>Hollywood paid tribute after his death at 96 (Dec. 23). <a href="https://globalnews.ca/news/12204111/clint-eastwood-dead-hollywood-tributes/">Global News</a>.</p></div>
+    <div><h3>McDavid</h3><p>The Oilers star announced he is going to be a father (Dec. 22). <a href="https://globalnews.ca/news/12203520/nhl-star-connor-mcdavid-going-to-be-a-father/">Global News</a>.</p></div>
+  </div>
+
+  <div class="sect"><h2>In brief</h2><span>Also worth knowing</span></div>
+  <div class="briefs">
+    <div><h3>Blindspot: Quebec’s copper hit</h3><p><span class="status">Blindspot</span> Coverage of Thursday’s tariffs led with Ontario’s car plants; the copper tariff, which starts today and hits Glencore’s Quebec smelter and refinery, got far less attention, though Canada sends almost all its refined copper to the U.S. <a href="https://nationalnewswatch.com/2026/12/31/trump-imposes-new-15-per-cent-tariff-on-refined-copper-imports-starting-jan-1">Canadian Press</a>.</p></div>
+    <div><h3>Carbon tax fight</h3><p>Poilievre answered the auto tariff by demanding Ottawa scrap the industrial carbon tax; the government did not respond in what we saw. <a href="https://nationalnewswatch.com/2026/12/31/trump-to-hit-canada-with-35-per-cent-tariff-on-passenger-vehicles-auto-parts">Canadian Press</a>.</p></div>
+    <div><h3>Saskatchewan</h3><p>Premier Scott Moe is working to rebuild trust with cities in 2027 (CP, headline). <a href="https://nationalnewswatch.com/2026/12/29/saskatchewan-premier-scott-moe-works-to-rebuild-trust-with-cities-in-2027">National Newswatch</a>.</p></div>
+    <div><h3>Defence ties</h3><p>A former Trudeau adviser says Canada should review its defence ties with U.S. Southern Command after the Cuba strikes (CP, headline). <a href="https://nationalnewswatch.com/2026/12/29/ex-trudeau-adviser-says-canada-should-review-defence-ties-with-u-s-southern-command">National Newswatch</a>.</p></div>
+    <div><h3>Happy New Year</h3><p>This is the first edition of 2027. Many outlets are on holiday schedules; items based on a headline say so.</p></div>
+  </div>
+
+  <p class="foot">The Morning Ledger is a personal, non-partisan briefing by Sebastian Gahan, compiled each morning from outlets across the spectrum. Labels: Confirmed (solid), Developing (outlined), Disputed (dashed). Where we saw only a headline or summary, the story says so. <a href="https://morning-ledger.sebastiangahan.workers.dev/">Website and archive</a>.</p>
+</div>
+
+</body></html>
